@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWD Hybrid SUV Explorer · Nov 2026</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --text-xs:clamp(0.75rem,0.7rem + 0.25vw,0.875rem);
+  --text-sm:clamp(0.875rem,0.8rem + 0.35vw,1rem);
+  --text-base:clamp(1rem,0.95rem + 0.25vw,1.125rem);
+  --text-lg:clamp(1.125rem,1rem + 0.75vw,1.5rem);
+  --text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);
+  --bg:#eceae3; --surface:#fbfaf6; --surface-2:#f3f1ea; --line:#d6d0c2; --line-2:#b9b09e;
+  --ink:#1a1c1a; --ink-2:#4f4b44; --ink-3:#686259;
+  --accent:#1f6043; --accent-ink:#fff; --budget:#b4492a;
+  --r1:#a9473a; --r2:#d58f5c; --r3:#e6d3a1; --r4:#8fb08a; --r5:#2f6a4f; --rnull:#adaaa2;
+  --good:#1f7a4a; --acc:#c9a227; --marg:#d07a2c; --poor:#b8402f; --nt:#9a958b;
+  --mono:'Spline Sans Mono',ui-monospace,monospace; --sans:'Archivo',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased;font-size:var(--text-sm)}
+a{color:var(--accent)}
+.wrap{max-width:1280px;margin:0 auto;padding:20px 16px 56px}
+.eyebrow{font-family:var(--mono);font-size:var(--text-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+h1{font-size:var(--text-xl);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-bottom:8px}
+.sub{color:var(--ink-2);max-width:78ch;margin-bottom:16px}
+h2{font-size:var(--text-lg);font-weight:700;letter-spacing:-.01em;margin:28px 0 10px}
+.mono{font-family:var(--mono)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:5px;margin-bottom:16px;background:#e2ded3;border-radius:12px;width:fit-content;max-width:100%}
+.tab{font-family:var(--sans);font-size:var(--text-sm);font-weight:700;padding:9px 16px;border:1px solid var(--line-2);border-radius:9px;background:var(--surface);color:var(--ink);cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px rgba(26,28,26,.08);transition:background .12s,border-color .12s,transform .12s}
+.tab:hover{border-color:var(--ink-2);transform:translateY(-1px)}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tab[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:none;transform:none;cursor:default}
+@media(max-width:560px){.tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}.tab{padding:10px 8px;text-align:center}.tab[data-tab=method]{grid-column:1/-1}}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:12px}
+.group{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.glabel{font-family:var(--mono);font-size:var(--text-xs);color:var(--ink-3);margin-right:4px}
+.btn{font-family:var(--mono);font-size:var(--text-xs);font-weight:600;padding:7px 11px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:background .12s,border-color .12s}
+.btn:hover{border-color:var(--line-2)}
+.btn[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.stage{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:960px){.stage{grid-template-columns:minmax(0,1fr) 380px}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.chartcard{position:relative;padding:8px 6px 4px}
+#chart{width:100%;height:auto;display:block;touch-action:manipulation}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;padding:10px 12px 12px;border-top:1px solid var(--line);font-size:var(--text-xs);color:var(--ink-2)}
+.legend .li{display:flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%}
+.panel{padding:16px;align-self:start;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.panel .empty{color:var(--ink-3)}
+.ph{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.ph h3{font-size:var(--text-lg);font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.close{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--ink-3);padding:2px 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.chip{font-family:var(--mono);font-size:var(--text-xs);padding:3px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink);cursor:default}
+button.chip{cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.kpi{background:var(--surface-2);border-radius:8px;padding:8px 6px;text-align:center}
+.kpi .k{font-family:var(--mono);font-size:var(--text-xs);color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em}
+.kpi .v{font-size:var(--text-base);font-weight:800;font-variant-numeric:tabular-nums}
+.sec{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.sec h4{font-family:var(--mono);font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.1em;color:var(--ink-3);margin-bottom:6px}
+.sec p,.sec li{font-size:var(--text-sm);color:var(--ink-2)}
+.sec ul{padding-left:18px}
+.bar{display:grid;grid-template-columns:120px 1fr 32px;gap:8px;align-items:center;font-size:var(--text-xs);margin:3px 0}
+.bar .t{height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden}
+.bar .f{height:100%;background:var(--accent)}
+.bar .n{font-family:var(--mono);text-align:right}
+.srow{display:flex;justify-content:space-between;gap:10px;font-size:var(--text-sm);padding:3px 0}
+.srow b{font-weight:700}
+.pill{flex:none;align-self:center;font-family:var(--mono);font-size:var(--text-xs);font-weight:600;padding:2px 8px;border-radius:6px;color:#fff;white-space:nowrap}
+.lst{list-style:none;padding:0!important}
+.lst li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.lst li:last-child{border-bottom:0}
+.lst .top{display:flex;justify-content:space-between;gap:8px}
+.lst .p{font-weight:800;font-variant-numeric:tabular-nums}
+.lst .m{font-size:var(--text-xs);color:var(--ink-3)}
+.warn{color:var(--budget);font-weight:600}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:var(--text-sm)}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-family:var(--mono);font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:600;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--surface)}
+th[aria-sort=ascending]::after{content:" ▲"}
+th[aria-sort=descending]::after{content:" ▼"}
+td.num{font-variant-numeric:tabular-nums;text-align:right}
+th.num{text-align:right}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--surface-2)}
+tr.over td{color:var(--ink-3)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:0}
+.method{font-size:var(--text-sm);color:var(--ink-2);max-width:90ch}
+.method p{margin-bottom:8px}
+.method ul{padding-left:18px;margin-bottom:8px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:var(--text-xs);padding:6px 9px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .1s;z-index:5}
+.node{cursor:pointer}
+.node:focus{outline:none}
+.node:focus-visible circle.b{stroke:var(--ink);stroke-width:2}
+.gl{font-family:var(--sans);font-weight:800;fill:var(--ink);pointer-events:none;letter-spacing:0}
+.lgk{color:var(--ink-3);font-family:var(--mono)}
+.node:hover circle.b{filter:brightness(1.06)}
+.node.dim{opacity:.18}
+.lbl{font-family:var(--sans);font-size:11.5px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.axis text{font-family:var(--mono);font-size:12px;font-weight:600;fill:var(--ink)}
+.axis line{stroke:var(--line)}
+.axt{font-family:var(--mono);font-size:12px;fill:var(--ink);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.hidden{display:none!important}
+.note{font-size:var(--text-xs);color:var(--ink-3);margin-top:6px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+select,#zip{font-family:var(--mono);font-size:var(--text-xs);padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,1fr)}.bar{grid-template-columns:96px 1fr 30px}.lbl{font-size:10.5px}}
+.lead{stroke:var(--ink-3);stroke-width:1;opacity:.7;pointer-events:none}
+.smx th,.smx td{white-space:normal;vertical-align:top;cursor:default}
+.smx thead th{position:static;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:var(--text-sm);color:var(--ink);min-width:170px}
+.smx thead th .role{display:block;font-family:var(--mono);font-size:var(--text-xs);color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.smx thead th .yr{color:var(--ink-3);font-weight:600}
+.smx tbody tr{cursor:default}.smx tbody tr:hover{background:none}
+.smx td.rl{font-family:var(--mono);font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);width:130px;position:sticky;left:0;background:var(--surface);z-index:1}
+.cell{border:2px solid transparent;border-radius:8px;padding:6px 8px;margin:-6px -8px}
+.cell.best{border-color:var(--accent);background:#eef4ef}
+.cell .val{font-weight:800;font-variant-numeric:tabular-nums;font-size:var(--text-base)}
+.cell .sub2{font-size:var(--text-xs);color:var(--ink-3)}
+.track{height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden;margin-top:4px}
+.track i{display:block;height:100%;border-radius:4px}
+.dots{display:flex;gap:3px;margin-top:4px}.dots span{width:12px;height:12px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line)}
+.scards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.scard{padding:14px}.scard h3{font-size:var(--text-base);font-weight:800;margin-bottom:6px}
+.scard p{font-size:var(--text-sm);color:var(--ink-2);margin-bottom:6px}
+.scard .lab{font-family:var(--mono);font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}
+.starbtn{margin:0 0 10px}
+.btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.calc{display:grid;grid-template-columns:minmax(290px,380px) 1fr;gap:14px;align-items:start}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+.cin{padding:14px 16px}.cout{display:grid;gap:14px;min-width:0}
+.ch{font-family:var(--mono);font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin:14px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+.ch:first-child{margin-top:0;padding-top:0;border-top:0}
+.fi{margin:10px 0}.fl{display:flex;justify-content:space-between;gap:8px;font-size:var(--text-sm);font-weight:600}
+.fl output{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.fi input[type=range]{width:100%;accent-color:var(--accent);margin-top:4px}
+.fh{font-size:var(--text-xs);color:var(--ink-3);margin-top:3px;line-height:1.4}
+.seg{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 4px}
+.prices label{font-size:var(--text-xs);color:var(--ink-2);font-weight:600;display:grid;gap:3px}
+.prices input{font-family:var(--mono);font-size:var(--text-sm);padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);width:100%}
+.ck{display:flex;gap:8px;align-items:center;font-size:var(--text-xs);color:var(--ink-2);margin-top:8px}
+.verdict{padding:16px 18px;border-left:5px solid var(--accent)}
+.verdict .vk{font-size:var(--text-lg);font-weight:800;letter-spacing:-.01em;margin-bottom:6px}
+.verdict p{color:var(--ink-2)}.pos{color:var(--good)}.neg{color:var(--budget)}
+.kp5{grid-template-columns:repeat(5,1fr);margin:0}@media(max-width:600px){.kp5{grid-template-columns:repeat(2,1fr)}}
+.cchart{padding:12px 12px 4px}.cct{font-family:var(--mono);font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);margin-bottom:8px}
+.ax{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3)}.axb{font-family:var(--mono);font-size:11px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px}
+.ln{display:inline-block;width:18px;height:3px;border-radius:2px}.ln.dash{background:none;border-top:3px dashed var(--ink-3);height:0}
+.sens td,.sens th{white-space:normal;cursor:default}.sens tbody tr{cursor:default}
+.sens td.good{background:#e6f0e8}.sens td.mid{background:#f6efd9}.sens td.bad{background:#f5e3dc}
+.sens td.me{outline:2px solid var(--ink);outline-offset:-2px;font-weight:700}
+.sens .sub2{font-size:var(--text-xs);color:var(--ink-3);font-weight:400}
+.split{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--surface-2)}.split i{display:block;height:100%}
+.fnotes ul{padding-left:18px;font-size:var(--text-sm);color:var(--ink-2)}.fnotes li{margin-bottom:6px}
+
+.photo{margin:-16px -16px 12px;background:linear-gradient(#f3f1ea,#e4e0d5);border-radius:12px 12px 0 0;aspect-ratio:960/440;display:flex;align-items:end;justify-content:center;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block}
+.photo .cr{position:absolute}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.btn.go{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.go:hover{background:#174d35}
+.newtag{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:2px 6px;border-radius:5px;background:#1a1c1a;color:#fff;vertical-align:2px;margin-left:6px}
+.lbl.sl{fill:var(--accent);font-weight:800}
+.lgs{display:inline-block;vertical-align:-2px}
+.legend .li{flex-wrap:wrap}
+.chartcard{min-width:0}
+.prices select{width:100%;min-width:0;margin-top:3px}
+.prices label{min-width:0}
+
+.xl{position:fixed;inset:0;background:rgba(20,20,18,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.xl .box{background:var(--surface);border-radius:12px;padding:18px;max-width:440px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.xl h4{font-size:var(--text-base);font-weight:800;margin-bottom:6px}
+.xl p{font-size:var(--text-sm);color:var(--ink-2);margin-bottom:10px}
+.xl input{width:100%;font-family:var(--mono);font-size:12px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--ink)}
+.xl .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Car finder · Prices from Cars.com, Nov 5–7, 2026 · target trim, 50k miles or less</div>
+  <h1>AWD Hybrid SUV Explorer</h1>
+  <p class="sub">Each bubble is one model year, shopped at its target trim. Price runs left to right and luxury runs bottom to top. Color shows Consumer Reports predicted reliability, the filled outer segments show roominess (1–5), and the letter shows the IIHS rear-seat crash test. Tap a bubble for the trim to shop, safety details, and a live listings search.</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="chart">Chart</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="short">Shortlist</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="compare">Compare table</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="fuel">Hybrid vs Plug-in</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="method">How scores work</button>
+  </div>
+
+  <section id="tab-chart">
+    <div class="toolbar">
+      <div class="group" role="group" aria-label="Price basis">
+        <span class="glabel">Price</span>
+        <button class="btn" data-basis="ne" aria-pressed="true" title="Median asking price in CT, MA, ME, NH, RI and VT. Falls back to national when there are fewer than 3 New England listings.">New England</button>
+        <button class="btn" data-basis="nat" aria-pressed="false" title="Median asking price nationwide">National</button>
+      </div>
+      <div class="group" role="group" aria-label="Filters">
+        <span class="glabel">Show</span>
+        <select id="fpt" aria-label="Powertrain"><option value="">All powertrains</option><option value="Hybrid">Hybrids</option><option value="Plug-in">Plug-ins</option></select>
+        <select id="fmake" aria-label="Manufacturer"><option value="">All makes</option></select>
+        <input id="zip" type="text" inputmode="numeric" maxlength="5" placeholder="Your ZIP" aria-label="Your ZIP code, for Find listings" title="Find listings searches within 300 miles of this ZIP. Leave blank to search nationwide." style="width:9ch">
+        <button class="btn" data-f="shortOnly" aria-pressed="false" title="Show only your shortlisted cars">Shortlist only</button>
+        <button class="btn" data-f="goodrear" aria-pressed="false">Rear-seat test Good</button>
+        <button class="btn" data-f="roomy" aria-pressed="false" title="Scale bubbles by roominess">Roominess</button>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="card chartcard">
+        <svg id="chart" role="img" aria-label="Scatter chart of price versus luxury"></svg>
+        <div class="tip" id="tip"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <aside class="card panel" id="panel" aria-live="polite">
+        <p class="empty">Tap a bubble, or a row in the compare table, to see the trim to shop, safety details, and a live listings search for that model year.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tab-short" class="hidden">
+    <div class="toolbar" style="justify-content:space-between">
+      <p class="sub" style="margin:0">Side by side on the same scales. The best value in each row is outlined. Add or remove cars with the shortlist button in any detail panel. Changes last until you reload the page.</p>
+      <button class="btn" id="sreset">Reset to recommended 3</button>
+    </div>
+    <div class="card tablewrap"><table id="smx" class="smx"></table></div>
+    <div class="scards" id="scards"></div>
+  </section>
+
+  <section id="tab-compare" class="hidden">
+    <div class="card tablewrap"><table id="cmp"></table></div>
+    <p class="note">Tap a row to open it on the chart. Gray rows are over the $45k budget at the selected price. † = national median, because New England had fewer than 3 matching listings.</p>
+  </section>
+
+  <section id="tab-fuel" class="hidden">
+    <p class="sub" style="margin-bottom:12px">Pick any hybrid and any plug-in. The question is whether charging at home earns back the plug-in's higher price. Prices start at each car's chart price, and you can type over them. Nothing is saved when you leave the page.</p>
+    <div id="fuelcalc"></div>
+  </section>
+
+  <section id="tab-method" class="hidden">
+    <div class="card" style="padding:18px">
+      <div class="method" id="method"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const BUDGET=45000, XMIN=25000, XMAX=50000, NEMIN=3;
+const RCHEX={1:'#a9473a',2:'#d58f5c',3:'#e6d3a1',4:'#8fb08a',5:'#2f6a4f'};
+const RCINK={1:'#fff',2:'#1a1c1a',3:'#1a1c1a',4:'#1a1c1a',5:'#fff'};
+const OVL={Good:'G',Acceptable:'A',Marginal:'M',Poor:'P'};
+const OV={Good:'#2f6a4f',Acceptable:'#e6d3a1',Marginal:'#d58f5c',Poor:'#a9473a','Not tested':'#e4e0d5'};
+const OVINK={Good:'#fff',Acceptable:'#1a1c1a',Marginal:'#1a1c1a',Poor:'#fff','Not tested':'#4f4b44'};
+const DEF_SHORT=()=>D.shortlist.map(x=>x.key);
+const state={make:'',pt:'',short:[],basis:'ne',goodrear:false,roomy:false,shortOnly:false,sel:null,sort:{k:'lux',d:-1}};
+let D;
+const $=s=>document.querySelector(s);
+const fmt=n=>n==null?'—':'$'+(n/1000).toFixed(1)+'k';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Room: 0–10 points from rear legroom (6) and cargo (4), then scaled 1–5 relative to the cars in this project
+function room10(sp){const leg=Math.max(0,Math.min(6,6*(sp.rearleg-34)/7.5));const cg=Math.max(0,Math.min(4,4*(sp.cargo-12)/28));return +(leg+cg).toFixed(1)}
+function room5(p,lo,hi){return hi>lo?Math.round(1+4*(p-lo)/(hi-lo)):3}
+
+fetch('./data.json').then(r=>r.json()).then(d=>{D=d;state.short=DEF_SHORT();prep();bind();render()}).catch(e=>{console.error(e);$('#panel').innerHTML='<p class="warn">Could not load data.json.</p>'});
+
+function prep(){
+  for(const [id,m] of Object.entries(D.models)){m.id=id;m.luxScore=+m.lux.reduce((a,b)=>a+b,0).toFixed(1);m.room10=room10(m.spec)}
+  {const v=Object.values(D.models).map(m=>m.room10),lo=Math.min(...v),hi=Math.max(...v);for(const m of Object.values(D.models))m.room=room5(m.room10,lo,hi)}
+  D.my.forEach(r=>{r.key=r.id+'_'+r.year;r.m=D.models[r.id]});
+}
+function priceOf(r,basis){
+  basis=basis||state.basis;const ne=r.pr.ne,nat=r.pr.nat;
+  if(basis==='ne'&&ne.n>=NEMIN) return {v:ne.med,fb:false,n:ne.n,mi:ne.mi,src:`New England median of ${ne.n} listings`};
+  if(basis==='ne') return {v:nat.med,fb:true,n:nat.n,mi:nat.mi,src:`National median of ${nat.n} listing${nat.n>1?'s':''} (too few New England listings: ${ne.n})`};
+  return {v:nat.med,fb:false,n:nat.n,mi:nat.mi,src:`National median of ${nat.n} listing${nat.n>1?'s':''}`};
+}
+function visible(r){
+  if(state.make&&r.m.make!==state.make) return false;
+  if(state.pt&&r.m.pt!==state.pt) return false;
+  if(state.goodrear&&r.overlap!=='Good') return false;
+  if(state.shortOnly&&!state.short.includes(r.key)) return false;
+  return true;
+}
+function luxOf(r){let s=r.m.luxScore;if(r.id==='xc60t8'&&r.year===2022)s-=0.2;return +s.toFixed(1)}
+function label(r){return `${r.m.short} ’${String(r.year).slice(2)}${r.new?' New':''}`}
+
+// Visitor's ZIP for Find listings; blank = nationwide. Saved on this device only.
+let ZIP='';try{ZIP=localStorage.getItem('suv_zip')||''}catch(e){}
+// Cars.com search link: target trim, one model year, nearest first by price
+function ccURL(r,dist){
+  const c=r.m.cc;const q=[`makes[]=${c.mk}`,...c.md.map(x=>`models[]=${x}`),...c.tr.map(x=>`trims[]=${x}`),...(c.dt?[`drivetrain_slugs[]=${c.dt}`]:[]),
+    `stock_type=${r.new?'new':'used'}`,...(ZIP?[`zip=${ZIP}`,`maximum_distance=${dist}`]:['maximum_distance=all']),`year_min=${r.year}`,`year_max=${r.year}`];
+  if(!r.new) q.push('mileage_max=50000');
+  q.push('sort=list_price','page_size=100');
+  return 'https://www.cars.com/shopping/results/?'+q.join('&');
+}
+function findBtn(r,cls='btn go'){return `<a class="${cls}" href="${ccURL(r,300)}" target="_blank" rel="noopener">Find listings ↗</a>`}
+
+
+// External links: some in-app viewers block new tabs. Try to open; if blocked, show a copyable link.
+function extOpen(url){
+  let w=null;try{w=window.open(url,'_blank')}catch(e){w=null}
+  if(w){try{w.opener=null}catch(e){}return}
+  showLink(url);
+}
+function showLink(url){
+  const d=document.createElement('div');d.className='xl';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  d.innerHTML=`<div class="box"><h4>This viewer blocked the new tab</h4><p>Copy the link and paste it into your phone's browser, or open this page in a browser and tap the button again.</p>
+  <input readonly aria-label="Link" value="${esc(url)}"><div class="row"><button class="btn go" data-a="copy">Copy link</button><a class="btn" href="${esc(url)}" target="_top" rel="noopener" data-a="here">Try opening here</a><button class="btn" data-a="close">Close</button></div><p class="note" data-a="msg" style="margin:8px 0 0"></p></div>`;
+  document.body.appendChild(d);
+  const inp=d.querySelector('input');inp.onfocus=()=>inp.select();
+  d.onclick=async e=>{const a=e.target.closest('[data-a]');if(e.target===d||(a&&a.dataset.a==='close')){d.remove();return}
+    if(a&&a.dataset.a==='copy'){let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(_){}
+      if(!ok){inp.focus();inp.select();inp.setSelectionRange(0,url.length);try{ok=document.execCommand('copy')}catch(_){}}
+      d.querySelector('[data-a=msg]').textContent=ok?'Copied. Paste it into your browser.':'Select the link above and copy it.';}};
+}
+document.addEventListener('click',e=>{const a=e.target.closest('a[target=_blank]');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey)return;e.preventDefault();e.stopPropagation();extOpen(a.href)},true);
+
+function bind(){
+  document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+    ['chart','short','compare','fuel','method'].forEach(k=>$('#tab-'+k).classList.toggle('hidden',k!==t.dataset.tab));
+    if(t.dataset.tab==='chart') drawChart();
+    if(t.dataset.tab==='fuel'){if(!document.querySelector('#fchart'))FuelCalc.build();else FuelCalc.draw()}
+  });
+  document.querySelectorAll('[data-basis]').forEach(b=>b.onclick=()=>{state.basis=b.dataset.basis;document.querySelectorAll('[data-basis]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const k=b.dataset.f;state[k]=!state[k];b.setAttribute('aria-pressed',state[k]);render()});
+  const fm=$('#fmake');[...new Set(Object.values(D.models).map(m=>m.make))].sort().forEach(mk=>{const o=document.createElement('option');o.value=mk;o.textContent=mk;fm.appendChild(o)});
+  fm.onchange=()=>{state.make=fm.value;render()};
+  $('#fpt').onchange=e=>{state.pt=e.target.value;render()};
+  const z=$('#zip');z.value=ZIP;z.oninput=()=>{const v=z.value.replace(/\D/g,'').slice(0,5);z.value=v;if(v.length===5||v===''){ZIP=v;try{v?localStorage.setItem('suv_zip',v):localStorage.removeItem('suv_zip')}catch(e){}render()}};
+  window.addEventListener('resize',()=>{clearTimeout(window._rt);window._rt=setTimeout(()=>{drawChart();FuelCalc.draw()},120)});
+  $('#method').innerHTML=methodHTML();
+  $('#legend').innerHTML=legendHTML();
+  $('#sreset').onclick=()=>{state.short=DEF_SHORT();render()};
+}
+function render(){drawChart();drawShort();drawCompare();if(state.sel)drawPanel()}
+
+function arcPath(cx,cy,R,a0,a1){const p=a=>[(cx+Math.cos(a)*R).toFixed(2),(cy+Math.sin(a)*R).toFixed(2)];const [x0,y0]=p(a0),[x1,y1]=p(a1);return `M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}`}
+function gauge(cx,cy,R,n,w){const gap=0.20,seg=2*Math.PI/5;let o='';for(let i=0;i<5;i++){const a0=-Math.PI/2+i*seg+gap/2,a1=a0+seg-gap;o+=`<path d="${arcPath(cx,cy,R,a0,a1)}" fill="none" stroke="${i<n?'#2b332e':'#ddd6c7'}" stroke-width="${w}" stroke-linecap="butt"/>`}return o}
+function mini(o){const k=OV[o]?o:'Not tested';const f=k==='Not tested'?'#fbfaf6':'#e6e2d8';return `<svg class="lgs" width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9.5" fill="${f}" stroke="#b9b09e" stroke-width="1" ${k==='Not tested'?'stroke-dasharray="2 2"':''}/><text x="11" y="15" text-anchor="middle" class="gl" style="font-size:11px">${OVL[k]||''}</text></svg>`}
+function legendHTML(){
+  const g=n=>`<svg class="lgs" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" fill="#e6e2d8"/>${gauge(12,12,10,n,2.6)}</svg>`;
+  return `<div class="li"><b>Color = reliability</b> <span class="lgk">CR 1–5</span> ${[1,2,3,4,5].map(i=>`<span class="sw" style="background:${RCHEX[i]}"></span>${i}`).join(' ')}</div>
+  <div class="li"><b>Outer segments = roominess</b> <span class="lgk">1–5</span> ${g(2)}2 ${g(4)}4 ${g(5)}5</div>
+  <div class="li"><b>Letter = IIHS rear-seat test</b> ${['Good','Acceptable','Marginal','Poor'].map(o=>mini(o)+o).join(' ')} · blank = not tested</div>
+  <div class="li"><b style="color:var(--accent)">Green label</b> = on your shortlist · <b>New</b> = brand-new 2027, for comparison</div>`;
+}
+
+function drawChart(){
+  const svg=$('#chart');const W=svg.parentElement.clientWidth-12;if(W<=0)return;
+  const narrow=W<560;const H=narrow?Math.round(W*1.45):Math.min(780,Math.round(W*0.72));
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
+  const pad={l:72,r:14,t:16,b:54};
+  const ymin=5.0,ymax=9.0;
+  const X=v=>pad.l+(Math.max(XMIN,Math.min(XMAX,v))-XMIN)/(XMAX-XMIN)*(W-pad.l-pad.r);
+  const Y=v=>H-pad.b-(v-ymin)/(ymax-ymin)*(H-pad.t-pad.b);
+  const base=narrow?12.5:17;
+  const R=r=>state.roomy?(narrow?10+(r.m.room-1)*3.2:13+(r.m.room-1)*4.8):base;
+  let g='';
+  // axis strips for contrast
+  g+='<g class="axis">';
+  const step=narrow?5000:2500;
+  for(let v=XMIN;v<=XMAX;v+=step){g+=`<line x1="${X(v)}" x2="${X(v)}" y1="${pad.t}" y2="${H-pad.b}" ${v%5000?'stroke-dasharray="2 4"':''}/><text x="${X(v)}" y="${H-pad.b+21}" text-anchor="middle">$${(v/1000).toFixed(v%1000?1:0)}k</text>`}
+  for(let v=5.0;v<=9.0;v+=0.5){g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${pad.l-12}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(1)}</text>`}
+  g+='</g>';
+  const xt=`PRICE → (${state.basis==='ne'?'New England median':'National median'})`;
+  const xtw=xt.length*7.6+20,xc=(pad.l+W-pad.r)/2;
+  g+=`<text class="axt" x="${xc}" y="${H-12}" text-anchor="middle">${xt}</text>`;
+  const yc=(pad.t+H-pad.b)/2;
+  g+=`<g transform="translate(18 ${yc}) rotate(-90)"><text class="axt" x="0" y="4" text-anchor="middle">LUXURY →</text></g>`;
+  // budget
+  const bx=X(BUDGET);
+  g+=`<rect x="${bx}" y="${pad.t}" width="${W-pad.r-bx}" height="${H-pad.t-pad.b}" fill="#b4492a" opacity=".06"/>`;
+  g+=`<line x1="${bx}" x2="${bx}" y1="${pad.t}" y2="${H-pad.b}" stroke="#b4492a" stroke-width="2"/>`;
+  g+=`<text x="${bx+5}" y="${pad.t+13}" font-family="Spline Sans Mono" font-size="12" font-weight="700" fill="#b4492a">${narrow?'$45k':'$45k budget'}</text>`;
+  const pts=D.my.filter(r=>!state.shortOnly||state.short.includes(r.key)).map(r=>{const p=priceOf(r);return{r,p,x:X(p.v),y:Y(luxOf(r)),rad:R(r),vis:visible(r)}}).sort((a,b)=>b.rad-a.rad);
+  for(let it=0;it<90;it++){let moved=false;for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j];const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||0.01,need=a.rad+b.rad+3;if(d<need){const push=(need-d)/2;const ux=dx/d,uy=(dy/d)||(i%2?1:-1);a.x-=ux*push*.12;b.x+=ux*push*.12;a.y-=uy*push;b.y+=uy*push;moved=true}}if(!moved)break}
+  pts.forEach(n=>{n.y=Math.max(pad.t+n.rad+2,Math.min(H-pad.b-n.rad,n.y));n.x=Math.max(pad.l+n.rad,Math.min(W-pad.r-n.rad,n.x))});
+  let nodes='';
+  for(const n of pts){
+    const r=n.r,fill=r.cr?RCHEX[r.cr]:'#d9d5cb',ink=r.cr?RCINK[r.cr]:'#1a1c1a';const sel=state.sel===r.key;
+    const gw=narrow?2.2:2.6,gr=n.rad-gw/2,cr=n.rad-gw-(narrow?1.6:2),fs=Math.max(9,Math.round(cr*0.95));
+    nodes+=`<g class="node${n.vis?'':' dim'}" tabindex="${n.vis?0:-1}" data-k="${r.key}" role="button" aria-label="${esc(r.m.name)} ${r.year}${r.new?' new':''}, reliability ${r.cr??'n/a'} of 5, roominess ${r.m.room} of 5, rear-seat test ${esc(r.overlap)}">
+      <circle cx="${n.x}" cy="${n.y}" r="${n.rad}" fill="#fbfaf6"/>
+      ${gauge(n.x,n.y,gr,r.m.room,gw)}
+      <circle class="b" cx="${n.x}" cy="${n.y}" r="${cr}" fill="${fill}"/>
+      <text class="gl" x="${n.x}" y="${n.y+fs*0.36}" text-anchor="middle" style="font-size:${fs}px;fill:${ink}">${OVL[r.overlap]||''}</text>
+      ${sel?`<circle cx="${n.x}" cy="${n.y}" r="${n.rad+4}" fill="none" stroke="#1a1c1a" stroke-width="1.5"/>`:''}
+    </g>`;
+  }
+  const labs=pts.filter(n=>n.vis).map(n=>({n,t:label(n.r),w:0,h:13}));
+  labs.forEach(l=>{l.w=l.t.length*(narrow?6.0:6.6);});
+  const placed=[{x:X(BUDGET)+2,y:pad.t,w:narrow?40:96,h:16}];const circles=pts.filter(n=>n.vis);
+  const overlaps=(a,b)=>!(a.x+a.w<b.x||b.x+b.w<a.x||a.y+a.h<b.y||b.y+b.h<a.y);
+  const hitsCircle=a=>circles.some(c=>{const cx=Math.max(a.x,Math.min(c.x,a.x+a.w)),cy=Math.max(a.y,Math.min(c.y,a.y+a.h));return (cx-c.x)**2+(cy-c.y)**2<(c.rad+3)**2});
+  const bd=(a,c)=>{const cx=Math.max(a.x,Math.min(c.x,a.x+a.w)),cy=Math.max(a.y,Math.min(c.y,a.y+a.h));return Math.hypot(cx-c.x,cy-c.y)-c.rad};
+  const closerOther=(a,n)=>{const own=bd(a,n);return circles.some(c=>c!==n&&bd(a,c)<=own+2)};
+  const inb=b=>!(b.x<pad.l||b.x+b.w>W-2||b.y<2||b.y+b.h>H-pad.b);
+  let lg='';
+  labs.sort((a,b)=>(state.short.includes(b.n.r.key))-(state.short.includes(a.n.r.key))||a.n.y-b.n.y).forEach(l=>{
+    const n=l.n;const off=n.rad+3;
+    const cands=[[n.x+off,n.y-l.h/2],[n.x-off-l.w,n.y-l.h/2],[n.x-l.w/2,n.y-off-l.h],[n.x-l.w/2,n.y+off],[n.x+off*.7,n.y-off-l.h+2],[n.x-off*.7-l.w,n.y-off-l.h+2],[n.x+off*.7,n.y+off-2],[n.x-off*.7-l.w,n.y+off-2]];
+    let best=null;
+    for(const [x,y] of cands){const b={x,y,w:l.w,h:l.h};if(!inb(b)||placed.some(p=>overlaps(p,b))||hitsCircle(b)||closerOther(b,n))continue;best=b;break}
+    if(!best){for(const dist of (state.short.includes(n.r.key)?[off+18,off+32,off+50,off+70,off+95,off+120]:narrow?[off+18,off+32,off+50]:[off+18,off+32,off+50,off+70]))for(let k=0;k<16&&!best;k++){const ang=k*Math.PI/8;const cx=n.x+Math.cos(ang)*dist,cy=n.y+Math.sin(ang)*dist;const b={x:Math.cos(ang)>=0?cx:cx-l.w,y:cy-l.h/2,w:l.w,h:l.h};if(!inb(b)||placed.some(p=>overlaps(p,b))||hitsCircle(b)||closerOther(b,n)&&!circles.every(c=>c===n||bd(b,c)>12))continue;best=b}}
+    if(best){placed.push(best);
+      const px=Math.max(best.x,Math.min(n.x,best.x+best.w)),py=Math.max(best.y,Math.min(n.y,best.y+best.h));const dd=Math.hypot(px-n.x,py-n.y);
+      if(dd>n.rad+(state.short.includes(n.r.key)?4:9)){const ux=(px-n.x)/dd,uy=(py-n.y)/dd;lg+=`<line class="lead" x1="${n.x+ux*n.rad}" y1="${n.y+uy*n.rad}" x2="${px}" y2="${py}"/>`}
+      lg+=`<text class="lbl${state.short.includes(n.r.key)?' sl':''}" x="${best.x}" y="${best.y+10}">${esc(l.t)}</text>`}
+  });
+  svg.innerHTML=g+nodes+lg;
+  svg.querySelectorAll('.node').forEach(el=>{
+    const r=D.my.find(x=>x.key===el.dataset.k);
+    el.onclick=()=>{if(!el.classList.contains('dim'))select(r.key)};
+    el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(r.key)}};
+    el.onmouseenter=e=>showTip(e,r);el.onmousemove=e=>showTip(e,r);el.onmouseleave=()=>$('#tip').style.opacity=0;
+  });
+}
+function showTip(e,r){const t=$('#tip');const p=priceOf(r);t.innerHTML=`<b>${esc(r.m.name)} ${r.year}${r.new?' (new)':''}</b> · ${fmt(p.v)}${p.fb?' (national)':''} · Lux ${luxOf(r)} · Room ${r.m.room}/5 · CR ${r.cr??'—'}/5 · Rear test ${esc(r.overlap)}`;const b=t.parentElement.getBoundingClientRect();let x=e.clientX-b.left+12,y=e.clientY-b.top-34;if(x+t.offsetWidth>b.width)x=b.width-t.offsetWidth-6;t.style.left=Math.max(4,x)+'px';t.style.top=Math.max(4,y)+'px';t.style.opacity=1}
+function select(k){state.sel=k;drawChart();drawPanel();if(innerWidth<960)$('#panel').scrollIntoView({behavior:'smooth',block:'start'})}
+function closePanel(){state.sel=null;drawChart();$('#panel').innerHTML='<p class="empty">Tap a bubble to see details.</p>'}
+
+function ovPill(o){const k=OV[o]?o:'Not tested';return `<span class="pill" style="background:${OV[k]};color:${OVINK[k]}">${esc(o)}</span>`}
+function crPill(c){return c?`<span class="pill" style="background:${RCHEX[c]};color:${RCINK[c]}">${c}/5</span>`:'<span class="pill" style="background:#e4e0d5;color:#4f4b44">n/a</span>'}
+function priceEvidence(r){
+  const ne=r.pr.ne,nat=r.pr.nat,p=priceOf(r);
+  const mi=x=>x.n?(r.new?'new':`median ${x.mi.toLocaleString()} mi`):'';
+  return `<b>Chart price:</b> ${esc(p.src)}${p.fb?'':''}.<br>
+  New England: ${ne.n?`${ne.n} listing${ne.n>1?'s':''}, median ${fmt(ne.med)}, ${mi(ne)}`:'none'}.<br>
+  National: ${nat.n} listing${nat.n>1?'s':''}, median ${fmt(nat.med)}, ${mi(nat)} (<a href="${ccURL(r,'all')}" target="_blank" rel="noopener">see all</a>).<br>
+  ${r.new?'New, in stock at dealers':'Used, target trim, 50k miles or less'}. Cars.com, ${r.pr.date||'Nov 5, 2026'}.`;
+}
+function photoCredit(m){const c=m.img_credit;if(!c)return '';const lic=c.license==='CC0'?'public domain (CC0)':`<a href="${esc(c.license_url)}" target="_blank" rel="noopener">${esc(c.license)}</a>`;return `<p class="note" style="margin-top:12px">Photo: <a href="${esc(c.page)}" target="_blank" rel="noopener">${esc(c.author)}</a>, ${lic}, via Wikimedia Commons. Year, trim and paint may differ from the listing.</p>`}
+function drawPanel(){
+  const r=D.my.find(x=>x.key===state.sel);if(!r)return;const m=r.m;const p=priceOf(r);
+  const yrs=D.my.filter(x=>x.id===r.id);
+  const labels=['Materials','Comfort & cold','Tech & audio','Ease of use'];
+  const on=state.short.includes(r.key);
+  const f=m.fuel;const fy=f.by&&f.by[r.year]?{...f,...f.by[r.year]}:f;
+  $('#panel').innerHTML=`
+    <div class="photo"><img src="${esc(m.img)}" alt="${esc(m.name)}" width="960" height="440" loading="lazy"></div>
+    <div class="ph"><div><div class="eyebrow">${r.new?'New · ':'Used · '}${m.pt} · ${m.size}${on?' · On shortlist':''}</div><h3>${esc(m.name)} ${r.year}${r.new?'<span class="newtag">NEW</span>':''}</h3></div><button class="close" aria-label="Close" onclick="closePanel()">×</button></div>
+    <div class="chips">${yrs.map(y=>`<button class="chip ${y.key===r.key?'on':''}" onclick="select('${y.key}')">${y.year}${y.new?' new':''}</button>`).join('')}</div>
+    <div class="actions">${findBtn(r)}<button class="btn ${on?'on':''}" onclick="toggleShort('${r.key}')">${on?'On shortlist (remove)':'Add to shortlist'}</button></div>
+    <div class="kpis">
+      <div class="kpi"><div class="k">Price</div><div class="v ${p.v>BUDGET?'warn':''}">${fmt(p.v)}${p.fb?'†':''}</div></div>
+      <div class="kpi"><div class="k">Luxury</div><div class="v">${luxOf(r)}</div></div>
+      <div class="kpi"><div class="k">Room</div><div class="v">${m.room}<span style="font-size:var(--text-xs);color:var(--ink-3)">/5</span></div></div>
+      <div class="kpi"><div class="k">Reliab.</div><div class="v">${r.cr??'—'}<span style="font-size:var(--text-xs);color:var(--ink-3)">/5</span></div></div>
+    </div>
+    <p class="note" style="margin-top:-6px">${priceEvidence(r)}</p>
+    <p class="note">Find listings opens Cars.com: ${r.new?'new':'used, 50k mi or less'}, this trim and year, ${ZIP?'within 300 mi of '+ZIP:'nationwide (enter your ZIP above to search nearby)'}, lowest price first.${r.id==='rx450h'?' Cars.com can’t filter RX packages, so check each sticker.':''}${r.id==='crownsignia'?' Cars.com can’t filter the Advanced Tech package, so check each sticker.':''}</p>
+    <div class="sec"><h4>Shop this trim</h4>
+      <p><b>${esc(m.trim)}</b><br>Step-down: ${esc(m.step)}<br>Confirm on sticker: ${esc(m.confirm)}<br><a href="${m.trim_src}" target="_blank" rel="noopener">Trim source</a></p></div>
+    <div class="sec"><h4>Safety</h4>
+      <div class="srow"><span>IIHS award</span><b>${r.iihs_url?`<a href="${r.iihs_url}" target="_blank" rel="noopener">${esc(r.iihs)}</a>`:esc(r.iihs)}</b></div>
+      <div class="srow"><span>Rear-seat crash test (updated moderate overlap)</span>${ovPill(r.overlap)}</div>
+      <div class="srow"><span>NHTSA overall</span><b>${/^\d/.test(r.nhtsa)?r.nhtsa+' ★':esc(r.nhtsa)}</b></div>
+      <p class="note">${esc(r.iihs_note)}</p></div>
+    <div class="sec"><h4>Reliability</h4>
+      <div class="srow"><span>Consumer Reports predicted</span>${crPill(r.cr)}</div>
+      <p class="note">${r.cr_url?`<a href="${r.cr_url}" target="_blank" rel="noopener">${esc(r.cr_text)}</a>`:esc(r.cr_text||'No published verdict')}</p></div>
+    <div class="sec"><h4>Luxury breakdown (judgment, 0–2.5 each)</h4>
+      ${m.lux.map((v,i)=>`<div class="bar"><span>${labels[i]}</span><div class="t"><div class="f" style="width:${v/2.5*100}%"></div></div><span class="n">${v.toFixed(1)}</span></div>`).join('')}
+      <p class="note">${esc(m.luxnote)}</p></div>
+    <div class="sec"><h4>Room ${m.room}/5</h4>
+      <div class="srow"><span>Rear legroom / headroom</span><b>${m.spec.rearleg} / ${m.spec.rearhead} in</b></div>
+      <div class="srow"><span>Cargo behind 2nd row / max</span><b>${m.spec.cargo} / ${m.spec.maxcargo} cu ft</b></div>
+      <div class="srow"><span>Seats · length</span><b>${m.spec.seats} · ${m.spec.len} in</b></div>
+      <p class="note">Car-seat fit: ${m.seat_src?`<a href="${m.seat_src}" target="_blank" rel="noopener">${esc(m.seat)}</a>`:esc(m.seat)}. <a href="${m.spec_src}" target="_blank" rel="noopener">Spec source</a></p></div>
+    <div class="sec"><h4>Fuel</h4>
+      <div class="srow"><span>${fy.t==='phev'?'Electric range · mpg on gas':'Combined mpg'}</span><b>${fy.t==='phev'?`${fy.er} mi · ${fy.mpg} mpg`:`${fy.mpg} mpg`}</b></div>
+      <div class="srow"><span>Fuel grade</span><b>${fy.gas==='premium'?'Premium'+(fy.gasnote?' ('+esc(fy.gasnote.replace('premium ',''))+')':''):'Regular'}</b></div>
+      ${fy.note?`<p class="note">${esc(fy.note)}</p>`:''}</div>
+    ${photoCredit(m)}`;
+}
+
+function toggleShort(k){const i=state.short.indexOf(k);if(i>=0)state.short.splice(i,1);else state.short.push(k);render()}
+function drawShort(){
+  const rows=state.short.map(k=>D.my.find(r=>r.key===k)).filter(Boolean);
+  const meta=k=>D.shortlist.find(x=>x.key===k);
+  if(!rows.length){$('#smx').innerHTML='<tbody><tr><td style="color:var(--ink-3)">Your shortlist is empty. Open a car on the chart and press Add to shortlist, or reset to the recommended 4.</td></tr></tbody>';$('#scards').innerHTML='';return}
+  const OVS={Good:4,Acceptable:3,Marginal:2,Poor:1,'Not tested':0};const AW={'TSP+':2,'TSP':1};
+  const metrics=[
+    {t:'Price',sub:state.basis==='ne'?'New England median († national)':'national median',v:r=>priceOf(r).v,better:-1,fmt:r=>{const p=priceOf(r);return `<div class="val ${p.v>BUDGET?'warn':''}">${fmt(p.v)}${p.fb?'†':''}</div><div class="sub2">${p.v>BUDGET?'$'+((p.v-BUDGET)/1000).toFixed(1)+'k over':'$'+((BUDGET-p.v)/1000).toFixed(1)+'k under'} budget · ${p.n} listing${p.n>1?'s':''}</div><div class="track"><i style="width:${Math.min(100,(p.v-XMIN)/(XMAX-XMIN)*100)}%;background:${p.v>BUDGET?'var(--budget)':'var(--accent)'}"></i></div>`}},
+    {t:'Luxury',sub:'0–10 judgment',v:r=>luxOf(r),better:1,fmt:r=>`<div class="val">${luxOf(r)}</div><div class="track"><i style="width:${luxOf(r)*10}%;background:#5b6b8c"></i></div>`},
+    {t:'Room',sub:'1–5 vs. cars in this project',v:r=>r.m.room,better:1,fmt:r=>`<div class="val">${r.m.room}/5</div><div class="sub2">${r.m.spec.rearleg} in legroom · ${r.m.spec.cargo} cu ft</div><div class="dots">${[1,2,3,4,5].map(i=>`<span style="${i<=r.m.room?`background:var(--ink);border-color:var(--ink)`:''}"></span>`).join('')}</div>`},
+    {t:'Reliability',sub:'Consumer Reports 1–5',v:r=>r.cr||0,better:1,fmt:r=>`<div class="val">${r.cr??'—'}/5</div><div class="dots">${[1,2,3,4,5].map(i=>`<span style="${i<=(r.cr||0)?`background:${RCHEX[r.cr]};border-color:${RCHEX[r.cr]}`:''}"></span>`).join('')}</div>`},
+    {t:'Rear-seat crash test',sub:'IIHS updated frontal',v:r=>OVS[r.overlap]||0,better:1,fmt:r=>ovPill(r.overlap)+(r.overlap==='Not tested'?`<div class="sub2" style="margin-top:4px">${r.id==='crownsignia'?'2026 twin: Marginal':'not run for this year'}</div>`:'')},
+    {t:'IIHS award · NHTSA',sub:'',v:r=>(AW[r.iihs]||0)*10+(parseInt(r.nhtsa)||0),better:1,fmt:r=>`<div class="val">${esc(r.iihs)}</div><div class="sub2">NHTSA ${/^\d/.test(r.nhtsa)?r.nhtsa+'★':'not rated'}</div>`},
+    {t:'Car-seat fit',sub:'Cars.com grades',v:r=>0,better:0,fmt:r=>`<div class="sub2" style="color:var(--ink-2)">${r.m.seat_src?`<a href="${r.m.seat_src}" target="_blank" rel="noopener">${esc(r.m.seat)}</a>`:esc(r.m.seat)}</div>`},
+    {t:'Powertrain',sub:'',v:r=>0,better:0,fmt:r=>`<div class="val" style="font-size:var(--text-sm)">${esc(r.m.pt)}</div><div class="sub2">${esc(r.m.spec.mpg)}${r.m.fuel.gas==='premium'?' · premium gas':''}</div>`},
+    {t:'Trim to shop',sub:'',v:r=>0,better:0,fmt:r=>`<div style="font-size:var(--text-sm)"><b>${esc(r.m.trim)}</b></div>`},
+    {t:'Listings',sub:'live, within 300 mi',v:r=>0,better:0,fmt:r=>findBtn(r)+`<div class="sub2" style="margin-top:6px">New England: ${r.pr.ne.n} on Nov 5</div>`},
+  ];
+  const head=`<thead><tr><th class="rl" style="position:sticky;left:0;background:var(--surface)"></th>${rows.map(r=>{const mt=meta(r.key);return `<th>${mt?`<span class="role">${esc(mt.role)}</span>`:'<span class="role" style="color:var(--ink-3)">Your pick</span>'}${esc(r.m.name)} <span class="yr">${r.year}${r.new?' new':''}</span><div><button class="chip" style="margin-top:6px" onclick="document.querySelector('[data-tab=chart]').click();select('${r.key}')">Open details</button> <button class="chip" style="margin-top:6px" onclick="toggleShort('${r.key}')">Remove</button></div></th>`}).join('')}</tr></thead>`;
+  const body=metrics.map(m=>{let best=null;if(m.better&&rows.length>1){const vals=rows.map(m.v);const target=m.better>0?Math.max(...vals):Math.min(...vals);if(vals.filter(v=>v===target).length<rows.length)best=target}
+    return `<tr><td class="rl">${m.t}${m.sub?`<div style="text-transform:none;letter-spacing:0;margin-top:2px">${m.sub}</div>`:''}</td>${rows.map(r=>`<td><div class="cell ${best!=null&&m.v(r)===best?'best':''}">${m.fmt(r)}</div></td>`).join('')}</tr>`}).join('');
+  $('#smx').innerHTML=head+'<tbody>'+body+'</tbody>';
+  $('#scards').innerHTML=rows.map(r=>{const mt=meta(r.key);return `<div class="card scard"><div class="lab">${mt?esc(mt.role):'Your pick'}</div><h3>${esc(r.m.name)} ${r.year}</h3>${mt?`<p><b>Why:</b> ${esc(mt.why)}</p><p><b>Watch:</b> ${esc(mt.watch)}</p>`:`<p>${esc(r.m.luxnote)}</p>`}</div>`}).join('');
+}
+const COLS=[
+  {k:'name',t:'Model',v:r=>r.m.name,f:r=>`<span class="dot" style="background:${r.cr?RCHEX[r.cr]:'#adaaa2'}"></span> ${esc(r.m.name)}`},
+  {k:'year',t:'Year',v:r=>r.year,f:r=>r.year+(r.new?' <span class="newtag">NEW</span>':''),num:1},
+  {k:'price',t:'Price',v:r=>priceOf(r).v??1e9,f:r=>{const p=priceOf(r);return fmt(p.v)+(p.fb?'†':'')},num:1},
+  {k:'n',t:'Listings (NE / US)',v:r=>r.pr.ne.n,f:r=>`${r.pr.ne.n} / ${r.pr.nat.n}`,num:1},
+  {k:'lux',t:'Luxury',v:r=>luxOf(r),num:1},
+  {k:'room',t:'Room',v:r=>r.m.room,f:r=>r.m.room+'/5',num:1},
+  {k:'cr',t:'Reliab.',v:r=>r.cr??0,f:r=>crPill(r.cr)},
+  {k:'iihs',t:'IIHS',v:r=>({'TSP+':2,'TSP':1}[r.iihs]||0),f:r=>esc(r.iihs)},
+  {k:'ov',t:'Rear-seat test',v:r=>({Good:4,Acceptable:3,Marginal:2,Poor:1}[r.overlap]||0),f:r=>ovPill(r.overlap)},
+  {k:'nhtsa',t:'NHTSA',v:r=>parseInt(r.nhtsa)||0,f:r=>/^\d/.test(r.nhtsa)?r.nhtsa+'★':'NR',num:1},
+  {k:'go',t:'Listings',v:r=>0,f:r=>`<a href="${ccURL(r,300)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Find ↗</a>`},
+];
+function drawCompare(){
+  const rows=D.my.filter(visible);
+  const c=COLS.find(c=>c.k===state.sort.k);rows.sort((a,b)=>{const x=c.v(a),y=c.v(b);return (x>y?1:x<y?-1:0)*state.sort.d});
+  $('#cmp').innerHTML=`<thead><tr>${COLS.map(c=>`<th class="${c.num?'num':''}" data-k="${c.k}" aria-sort="${state.sort.k===c.k?(state.sort.d>0?'ascending':'descending'):'none'}">${c.t}</th>`).join('')}</tr></thead>
+  <tbody>${rows.map(r=>`<tr class="${(priceOf(r).v||0)>BUDGET?'over':''}" data-k="${r.key}">${COLS.map(c=>`<td class="${c.num?'num':''}">${c.f?c.f(r):esc(c.v(r))}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('#cmp').querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(k==='go')return;state.sort=state.sort.k===k?{k,d:-state.sort.d}:{k,d:['name','price'].includes(k)?1:-1};drawCompare()});
+  $('#cmp').querySelectorAll('tbody tr').forEach(tr=>tr.onclick=()=>{document.querySelector('[data-tab=chart]').click();select(tr.dataset.k)});
+}
+function methodHTML(){
+  const ms=Object.values(D.models);
+  return `<h2 style="margin-top:0">How the chart is built</h2>
+  <p><b>Price.</b> The median asking price of Cars.com listings that match the target trim, for one model year, with 50,000 miles or less (collected Nov 5, 2026; models added Nov 7 were collected that day). <b>New England</b> uses listings in CT, MA, ME, NH, RI and VT. If New England has fewer than 3 matching listings, the chart uses the national median and marks it † ("national, too few New England listings"). <b>National</b> uses every matching listing in the US. The axis is fixed at $30k–$50k. Model years whose New England (or fallback) median is over $50k are left off. The 2027 Sportage Hybrid is new, priced from dealer stock, and is there to show what a new car with a full warranty costs.</p>
+  <p><b>Luxury (0–10).</b> A judgment score, not a published metric. It adds four parts, each 0–2.5, for the target trim: materials (real leather, trim quality), comfort and cold weather (ventilated seats, heated rear seats and wheel, de-icers), tech and audio (screen, head-up display, premium audio, 360° camera), and ease of use (physical controls versus touchpads and capacitive buttons). Open any model to see its four parts.</p>
+  <p><b>Room (1–5), the outer segments.</b> Relative to the cars in this project: the roomiest model is 5, the least roomy is 1, and the rest are placed proportionally in between, rounded. The underlying 0–10 points come from published specs: rear legroom earns up to 6 (34 in = 0, 41.5 in = 6) and cargo behind the second row up to 4 (12 cu ft = 0, 40 cu ft = 4). Add or remove a model and the 1–5 scores rescale. Press <b>Roominess</b> to scale the bubbles by this score.</p>
+  <p><b>Reliability (1–5), the fill color.</b> Consumer Reports predicted reliability for the exact powertrain (CR scores hybrids and plug-ins separately from gas versions), converted from its verdict wording: "much more reliable" = 5, "more reliable" = 4, "about average" = 3, "less reliable" = 2, "much less reliable" = 1. CR members see a 1–100 number; its <a href="https://insideevs.com/features/384689/recommended-consumer-reports-tesla-reliability/" target="_blank" rel="noopener">published bands</a> map the same way (81–100 = 5, 61–80 = 4, 41–60 = 3, 21–40 = 2, 0–20 = 1). The 2027 Sportage Hybrid carries the 2026 score until CR posts one.</p>
+  <p><b>Rear-seat crash test, the letter.</b> The IIHS updated moderate-overlap frontal test, which puts a dummy in the back seat. It matters most with a car seat. G = Good, A = Acceptable, M = Marginal, P = Poor, and no letter = not tested for that model year. The IIHS award and NHTSA stars are in each detail panel.</p>
+  <p><b>Find listings</b> opens a live Cars.com search for that model, year and trim: used with 50k miles or less (new for 2027), within 300 mi of the ZIP you enter (nationwide if you leave it blank), lowest price first. Your ZIP is saved only in this browser. Cars.com can't filter the Crown Signia's Advanced Tech package, so check those on the sticker. NH dealers charge no sales tax. For MA dealers, ask for delivery to NH with a signed letter of delivery.</p>
+  <h2>Specs used</h2>
+  <ul>${ms.map(m=>`<li>${esc(m.name)}: rear legroom ${m.spec.rearleg} in, cargo ${m.spec.cargo} cu ft, room ${m.room}/5 (${m.room10} of 10), luxury ${m.luxScore} (<a href="${m.spec_src}" target="_blank" rel="noopener">specs</a>, <a href="${m.trim_src}" target="_blank" rel="noopener">trim</a>)</li>`).join('')}</ul>
+  <p class="note">Ground rules: used, AWD, hybrid or plug-in, no sedans, 2022 or newer. NX cargo figures are for the 2022 model year. CX-50 Hybrid and NX 450h+ specs come from Cars.com, the others from Edmunds. Photos are from Wikimedia Commons, credited in each panel; models sharing a body share a photo.</p>`;
+}
+</script>
+<script src="./fuel.js"></script>
+</body>
+</html>

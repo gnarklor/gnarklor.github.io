@@ -1,0 +1,1870 @@
+{
+ "models": {
+  "nx350h": {
+   "name": "Lexus NX 350h",
+   "short": "NX 350h",
+   "make": "Lexus",
+   "pt": "Hybrid",
+   "size": "Compact",
+   "years": [
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "trim": "Luxury",
+   "step": "Premium + Premium Pkg",
+   "confirm": "Heated rear seats and heated wheel are standalone options",
+   "lux": [
+    2.1,
+    1.8,
+    2.2,
+    2.0
+   ],
+   "luxnote": "Leather and open-pore wood, 14-in screen with nav, head-up display. Heated rear seats and wheel are options, not part of the trim.",
+   "spec": {
+    "rearleg": 36.1,
+    "rearhead": 38.1,
+    "cargo": 22.7,
+    "maxcargo": 46.9,
+    "seats": 5,
+    "len": 183.5,
+    "mpg": "39 mpg"
+   },
+   "spec_src": "https://www.edmunds.com/lexus/nx-350h/2022/features-specs/",
+   "seat": "2022 NX: LATCH A, infant B, rear-facing B, forward-facing B, booster B",
+   "seat_src": "https://www.cars.com/articles/cars-coms-2022-car-seat-fit-report-card-451841/",
+   "trim_src": "https://www.edmunds.com/lexus/nx-350h/2022/trims/",
+   "cc": {
+    "mk": "lexus",
+    "md": [
+     "lexus-nx_350h"
+    ],
+    "tr": [
+     "lexus-nx_350h-luxury",
+     "lexus-nx_350h-luxury_awd"
+    ]
+   },
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/0_Lexus_NX_350h_1.jpg/960px-0_Lexus_NX_350h_1.jpg",
+   "fuel": {
+    "t": "hev",
+    "mpg": 39,
+    "gas": "regular"
+   },
+   "img_credit": {
+    "author": "Benespit",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:0_Lexus_NX_350h_1.jpg"
+   }
+  },
+  "nx450hplus": {
+   "name": "Lexus NX 450h+",
+   "short": "NX 450h+",
+   "make": "Lexus",
+   "pt": "Plug-in",
+   "size": "Compact",
+   "years": [
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "trim": "Luxury",
+   "step": "F SPORT Handling + Luxury Pkg",
+   "confirm": "Heated rear seats (optional); heated wheel not confirmed in U.S. sources",
+   "lux": [
+    2.1,
+    2.0,
+    2.2,
+    2.0
+   ],
+   "luxnote": "Same cabin as NX 350h Luxury, plus a plug-in with about 37 miles of electric range. Heated rear seats are available.",
+   "spec": {
+    "rearleg": 36,
+    "rearhead": 38,
+    "cargo": 23,
+    "maxcargo": 47,
+    "seats": 5,
+    "len": 184,
+    "mpg": "36 mpg + ~37 mi EV"
+   },
+   "spec_src": "https://www.cars.com/research/lexus-nx_450h_plus-2023/specs/",
+   "seat": "2022 NX: LATCH A, infant B, rear-facing B, forward-facing B, booster B",
+   "seat_src": "https://www.cars.com/articles/cars-coms-2022-car-seat-fit-report-card-451841/",
+   "trim_src": "https://pressroom.lexus.com/lexus-brings-the-next-chapter-of-the-brand-to-life-in-the-all-new-2022-lexus-nx/",
+   "cc": {
+    "mk": "lexus",
+    "md": [
+     "lexus-nx_450h_plus"
+    ],
+    "tr": [
+     "lexus-nx_450h_plus-luxury",
+     "lexus-nx_450h_plus-luxury_awd"
+    ]
+   },
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/0_Lexus_NX_350h_1.jpg/960px-0_Lexus_NX_350h_1.jpg",
+   "fuel": {
+    "t": "phev",
+    "er": 37,
+    "mpg": 36,
+    "kwh": 40,
+    "gas": "premium",
+    "src": "https://www.edmunds.com/lexus/nx/2025/st-402031783/features-specs/",
+    "gasnote": "premium required"
+   },
+   "img_credit": {
+    "author": "Benespit",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:0_Lexus_NX_350h_1.jpg"
+   }
+  },
+  "crownsignia": {
+   "name": "Toyota Crown Signia",
+   "short": "Crown Signia",
+   "make": "Toyota",
+   "pt": "Hybrid",
+   "size": "Midsize",
+   "years": [
+    2025,
+    2026
+   ],
+   "trim": "Limited + Advanced Tech Pkg",
+   "step": "XLE",
+   "confirm": "Heated rear seats and heated wheel are standard on both trims",
+   "lux": [
+    1.9,
+    2.3,
+    2.1,
+    2.1
+   ],
+   "luxnote": "Leather-trimmed, heated and ventilated fronts, heated rear seats and wheel standard, JBL audio, panoramic roof, 360° camera with the package.",
+   "spec": {
+    "rearleg": 37.1,
+    "rearhead": 38.1,
+    "cargo": 24.8,
+    "maxcargo": 66.1,
+    "seats": 5,
+    "len": 194.1,
+    "mpg": "38 mpg"
+   },
+   "spec_src": "https://www.edmunds.com/toyota/crown-signia/2025/features-specs/",
+   "seat": "Not in the Cars.com car-seat report cards",
+   "seat_src": "",
+   "trim_src": "https://www.toyota.com/content/dam/toyota/brochures/pdf/2025/toyotacrownsignia_ebrochure.pdf",
+   "cc": {
+    "mk": "toyota",
+    "md": [
+     "toyota-crown_signia"
+    ],
+    "tr": [
+     "toyota-crown_signia-limited"
+    ]
+   },
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/25_Toyota_Crown_Signia_Limited.jpg/960px-25_Toyota_Crown_Signia_Limited.jpg",
+   "fuel": {
+    "t": "hev",
+    "mpg": 38,
+    "gas": "regular"
+   },
+   "img_credit": {
+    "author": "HJUdall",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:25_Toyota_Crown_Signia_Limited.jpg"
+   }
+  },
+  "highlanderh": {
+   "name": "Toyota Highlander Hybrid",
+   "short": "Highlander Hyb",
+   "make": "Toyota",
+   "pt": "Hybrid",
+   "size": "3-row",
+   "years": [
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "trim": "Platinum",
+   "step": "Limited",
+   "confirm": "Heated 2nd-row seats and heated wheel were not tied to Platinum in sources",
+   "lux": [
+    1.7,
+    1.8,
+    2.0,
+    2.0
+   ],
+   "luxnote": "Embossed perforated leather, 12.3-in screen, JBL audio, Bird’s Eye View camera, head-up display.",
+   "spec": {
+    "rearleg": 41.0,
+    "rearhead": 39.4,
+    "cargo": 48,
+    "maxcargo": 84.3,
+    "seats": 7,
+    "len": 194.9,
+    "mpg": "35 mpg"
+   },
+   "spec_src": "https://www.edmunds.com/toyota/highlander-hybrid/2023/features-specs/",
+   "seat": "Not in the Cars.com car-seat report cards",
+   "seat_src": "",
+   "trim_src": "https://pressroom.toyota.com/five-things-to-know-about-the-2023-toyota-highlander-hybrid/",
+   "cc": {
+    "mk": "toyota",
+    "md": [
+     "toyota-highlander_hybrid"
+    ],
+    "tr": [
+     "toyota-highlander_hybrid-platinum"
+    ]
+   },
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Toyota_Highlander_Hybrid_%28XU70%29_1X7A0197.jpg/960px-Toyota_Highlander_Hybrid_%28XU70%29_1X7A0197.jpg",
+   "fuel": {
+    "t": "hev",
+    "mpg": 35,
+    "gas": "regular"
+   },
+   "img_credit": {
+    "author": "Alexander Migl",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Toyota_Highlander_Hybrid_(XU70)_1X7A0197.jpg"
+   }
+  },
+  "xc60t8": {
+   "name": "Volvo XC60 Recharge T8",
+   "short": "XC60 T8",
+   "make": "Volvo",
+   "pt": "Plug-in",
+   "size": "Compact",
+   "years": [
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "trim": "Ultimate + Climate Pkg",
+   "step": "Plus + Climate Pkg (avoid Core)",
+   "confirm": "2022 uses Inscription naming; verify package by window sticker",
+   "lux": [
+    2.4,
+    2.4,
+    2.1,
+    1.5
+   ],
+   "luxnote": "Ventilated Nappa leather and head-up display on Ultimate. The Climate Package adds heated rear seats, heated wheel and headlamp cleaners. Climate controls live in the touchscreen.",
+   "spec": {
+    "rearleg": 38,
+    "rearhead": 38,
+    "cargo": 17,
+    "maxcargo": 63,
+    "seats": 5,
+    "len": 185,
+    "mpg": "28 mpg + ~35 mi EV"
+   },
+   "spec_src": "https://www.cars.com/research/volvo-xc60_recharge_plug_in_hybrid-2023/specs/",
+   "seat": "Not in the Cars.com car-seat report cards",
+   "seat_src": "",
+   "trim_src": "https://www.edmunds.com/volvo/xc60/2023/trims/",
+   "cc": {
+    "mk": "volvo",
+    "md": [
+     "volvo-xc60_recharge_plug_in_hybrid",
+     "volvo-xc60_plug_in_hybrid"
+    ],
+    "tr": [
+     "volvo-xc60_recharge_plug_in_hybrid-t8_inscription",
+     "volvo-xc60_recharge_plug_in_hybrid-t8_ultimate_bright_theme",
+     "volvo-xc60_recharge_plug_in_hybrid-t8_ultimate_dark_theme",
+     "volvo-xc60_recharge_plug_in_hybrid-t8_ultimate_black_edition"
+    ]
+   },
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/23_Volvo_XC60_Recharge_T8_Core_Bright_Theme.jpg/960px-23_Volvo_XC60_Recharge_T8_Core_Bright_Theme.jpg",
+   "fuel": {
+    "t": "phev",
+    "er": 35,
+    "mpg": 28,
+    "kwh": 50,
+    "gas": "premium",
+    "src": "https://www.edmunds.com/volvo/xc60/2023/st-401939036/features-specs/",
+    "gasnote": "premium recommended",
+    "by": {
+     "2022": {
+      "er": 18,
+      "mpg": 25,
+      "kwh": 56,
+      "src": "https://www.edmunds.com/volvo/xc60/2022/st-401906879/features-specs/",
+      "note": "Most 2022 T8s have the original 18-mile battery. A later 2022 version is rated 35 mi / 28 mpg (fueleconomy.gov), so check the window sticker."
+     }
+    }
+   },
+   "img_credit": {
+    "author": "HJUdall",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:23_Volvo_XC60_Recharge_T8_Core_Bright_Theme.jpg"
+   }
+  },
+  "venza": {
+   "name": "Toyota Venza",
+   "short": "Venza",
+   "make": "Toyota",
+   "pt": "Hybrid",
+   "size": "Compact+",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "trim": "Limited + Advanced Technology Pkg",
+   "step": "Limited",
+   "confirm": "Heated rear seats not confirmed. Seats are SofTex (synthetic).",
+   "lux": [
+    1.4,
+    1.9,
+    2.0,
+    1.6
+   ],
+   "luxnote": "SofTex synthetic seats, heated and ventilated fronts, heated wheel, JBL, 12.3-in screen, 10-in head-up display, Star Gaze roof. Capacitive touch controls are a common complaint.",
+   "spec": {
+    "rearleg": 37.8,
+    "rearhead": 39.0,
+    "cargo": 28.8,
+    "maxcargo": 55.1,
+    "seats": 5,
+    "len": 186.6,
+    "mpg": "39 mpg"
+   },
+   "spec_src": "https://www.edmunds.com/toyota/venza/2023/features-specs/",
+   "seat": "Not in the Cars.com car-seat report cards",
+   "seat_src": "",
+   "trim_src": "https://www.toyota.com/content/dam/toyota/brochures/pdf/2022/venza_ebrochure.pdf",
+   "cc": {
+    "mk": "toyota",
+    "md": [
+     "toyota-venza"
+    ],
+    "tr": [
+     "toyota-venza-limited"
+    ]
+   },
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/2021_Toyota_Venza_XLE%2C_front_right%2C_07-05-2024.jpg/960px-2021_Toyota_Venza_XLE%2C_front_right%2C_07-05-2024.jpg",
+   "fuel": {
+    "t": "hev",
+    "mpg": 39,
+    "gas": "regular"
+   },
+   "img_credit": {
+    "author": "MercurySable99",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2021_Toyota_Venza_XLE,_front_right,_07-05-2024.jpg"
+   }
+  },
+  "cx50h": {
+   "name": "Mazda CX-50 Hybrid",
+   "short": "CX-50 Hyb",
+   "make": "Mazda",
+   "pt": "Hybrid",
+   "size": "Compact",
+   "years": [
+    2025,
+    2026
+   ],
+   "trim": "Premium Plus",
+   "step": "Premium",
+   "confirm": "Heated rear seats and wheel confirmed only on 2026 Premium Plus",
+   "lux": [
+    1.8,
+    1.7,
+    1.8,
+    2.0
+   ],
+   "luxnote": "Leather, panoramic roof, Bose audio, ventilated fronts, windshield head-up display.",
+   "spec": {
+    "rearleg": 38,
+    "rearhead": 38,
+    "cargo": 29,
+    "maxcargo": 56.3,
+    "seats": 5,
+    "len": 186.1,
+    "mpg": "38 mpg"
+   },
+   "spec_src": "https://www.cars.com/research/mazda-cx_50_hybrid-2025/specs/",
+   "seat": "2023 CX-50 (gas): LATCH A, infant B, rear-facing B, forward-facing B, booster B",
+   "seat_src": "https://www.cars.com/articles/cars-coms-2022-car-seat-fit-report-card-451841/",
+   "trim_src": "https://news.mazdausa.com/vehicles-2025-cx-50",
+   "cc": {
+    "mk": "mazda",
+    "md": [
+     "mazda-cx_50_hybrid"
+    ],
+    "tr": [
+     "mazda-cx_50_hybrid-premium_plus_awd",
+     "mazda-cx_50_hybrid-premium_plus_package_awd"
+    ]
+   },
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Mazda_CX-50_Hybrid_Premium_Plus.jpg/960px-Mazda_CX-50_Hybrid_Premium_Plus.jpg",
+   "fuel": {
+    "t": "hev",
+    "mpg": 38,
+    "gas": "regular"
+   },
+   "img_credit": {
+    "author": "TTTNIS",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Mazda_CX-50_Hybrid_Premium_Plus.jpg"
+   }
+  },
+  "foresterh": {
+   "name": "Subaru Forester Hybrid",
+   "short": "Forester Hyb",
+   "make": "Subaru",
+   "pt": "Hybrid",
+   "size": "Compact",
+   "years": [
+    2025,
+    2026
+   ],
+   "trim": "Touring",
+   "step": "Limited (loses heated rear/wheel, vented fronts)",
+   "confirm": "Remote start standard on all Hybrid trims",
+   "lux": [
+    1.6,
+    2.1,
+    1.7,
+    1.8
+   ],
+   "luxnote": "Leather with Ultrasuede inserts, ventilated fronts, heated rear seats and wheel, 360° camera, Harman Kardon.",
+   "spec": {
+    "rearleg": 39,
+    "rearhead": 38,
+    "cargo": 28,
+    "maxcargo": 69,
+    "seats": 5,
+    "len": 183,
+    "mpg": "35 mpg"
+   },
+   "spec_src": "https://www.cars.com/research/subaru-forester_hybrid-2025/specs/",
+   "seat": "2022 Forester (prior gen): LATCH A, infant A, rear-facing B, forward-facing A, booster A. 2025: “one B per row”",
+   "seat_src": "https://www.cars.com/articles/2025-best-cars-for-car-seats-512646/",
+   "trim_src": "https://www.subaru.com/vehicles/forester/hybrid/2025/features.html",
+   "cc": {
+    "mk": "subaru",
+    "md": [
+     "subaru-forester_hybrid"
+    ],
+    "tr": [
+     "subaru-forester_hybrid-touring"
+    ]
+   },
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/2025_Subaru_Forester_Hybrid_Touring_in_Brilliant_Bronze_Metallic%2C_front_right.jpg/960px-2025_Subaru_Forester_Hybrid_Touring_in_Brilliant_Bronze_Metallic%2C_front_right.jpg",
+   "fuel": {
+    "t": "hev",
+    "mpg": 35,
+    "gas": "regular"
+   },
+   "img_credit": {
+    "author": "Mr.choppers",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2025_Subaru_Forester_Hybrid_Touring_in_Brilliant_Bronze_Metallic,_front_right.jpg"
+   }
+  },
+  "sportageh": {
+   "name": "Kia Sportage Hybrid",
+   "short": "Sportage Hyb",
+   "make": "Kia",
+   "pt": "Hybrid",
+   "size": "Compact",
+   "years": [
+    2024,
+    2026
+   ],
+   "trim": "SX-Prestige",
+   "step": "EX (fewer comfort/audio features; verify by sticker)",
+   "confirm": "2026 adds heated rear seats, head-up display and Highway Driving Assist 2. For 2026, check door-jamb build date is after May 2025 (IIHS TSP+ rear-belt update).",
+   "lux": [
+    1.4,
+    1.8,
+    1.9,
+    1.9
+   ],
+   "luxnote": "SynTex (synthetic leather), heated and ventilated fronts, heated rear seats, heated wheel, Harman Kardon audio, head-up display, digital key, dual 12.3-in screens with physical climate controls. Cabin is a step below Toyota/Lexus materials.",
+   "spec": {
+    "rearleg": 41.3,
+    "rearhead": 37.8,
+    "cargo": 39.5,
+    "maxcargo": 73.7,
+    "seats": 5,
+    "len": 183.5,
+    "mpg": "35 mpg"
+   },
+   "spec_src": "https://www.edmunds.com/kia/sportage-hybrid/2026/trims/",
+   "seat": "2026 Sportage Hybrid SX-Prestige: LATCH A, infant A, rear-facing A, forward-facing A, booster B",
+   "seat_src": "https://www.cars.com/articles/how-do-car-seats-fit-in-a-2026-kia-sportage-hybrid-523661/",
+   "trim_src": "https://www.edmunds.com/kia/sportage-hybrid/2026/trims/",
+   "cc": {
+    "mk": "kia",
+    "md": [
+     "kia-sportage_hybrid"
+    ],
+    "tr": [
+     "kia-sportage_hybrid-sx_prestige"
+    ]
+   },
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Kia_Sportage_Hybrid_NQ5_HEV_Shadow_Matte_Gray_%285%29.jpg/960px-Kia_Sportage_Hybrid_NQ5_HEV_Shadow_Matte_Gray_%285%29.jpg",
+   "fuel": {
+    "t": "hev",
+    "mpg": 35,
+    "gas": "regular"
+   },
+   "img_credit": {
+    "author": "Damian B Oh",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kia_Sportage_Hybrid_NQ5_HEV_Shadow_Matte_Gray_(5).jpg"
+   }
+  },
+  "sportagephev": {
+   "name": "Kia Sportage Plug-in Hybrid",
+   "short": "Sportage PHEV",
+   "make": "Kia",
+   "pt": "Plug-in",
+   "size": "Compact",
+   "years": [
+    2024,
+    2025,
+    2026
+   ],
+   "trim": "X-Line Prestige",
+   "step": "X-Line (no ventilated seats, Harman Kardon, head-up display or 360 camera; verify by sticker)",
+   "confirm": "Same equipment as the Hybrid SX-Prestige. Check door-jamb build date is after May 2025 (IIHS TSP+ update). No used X-Line Prestige within 200 mi as of Nov 1; nearest is new at about $48.6k (CT).",
+   "lux": [
+    1.4,
+    1.8,
+    1.9,
+    1.9
+   ],
+   "luxnote": "Same cabin as the Hybrid SX-Prestige: SynTex (synthetic leather), heated and ventilated fronts, heated rear seats, heated wheel, Harman Kardon, head-up display, digital key, 360 camera, Highway Driving Assist 2. Adds about 33-34 mi of electric range; gives up 5 cu ft of cargo and 1.8 in of rear legroom (39.5 vs 41.3 in, per Kia) to the battery.",
+   "spec": {
+    "rearleg": 39.5,
+    "rearhead": 39.1,
+    "cargo": 34.5,
+    "maxcargo": 65.5,
+    "seats": 5,
+    "len": 183.5,
+    "mpg": "36 mpg + 33 mi EV (EPA)"
+   },
+   "spec_src": "https://www.edmunds.com/kia/sportage-plug-in-hybrid/2026/st-402087717/features-specs/",
+   "seat": "Same body as the 2026 Sportage Hybrid (graded on SX-Prestige): LATCH A, infant A, rear-facing A, forward-facing A, booster B. Not separately tested.",
+   "seat_src": "https://www.cars.com/articles/how-do-car-seats-fit-in-a-2026-kia-sportage-hybrid-523661/",
+   "trim_src": "https://www.edmunds.com/kia/sportage-plug-in-hybrid/2026/trims/",
+   "cc": {
+    "mk": "kia",
+    "md": [
+     "kia-sportage_plug_in_hybrid"
+    ],
+    "tr": [
+     "kia-sportage_plug_in_hybrid-x_line_prestige"
+    ]
+   },
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Kia_Sportage_Plug-in-Hybrid_%28NQ5%29_1X7A0317.jpg/960px-Kia_Sportage_Plug-in-Hybrid_%28NQ5%29_1X7A0317.jpg",
+   "fuel": {
+    "t": "phev",
+    "er": 33,
+    "mpg": 36,
+    "kwh": 43,
+    "gas": "regular",
+    "src": "https://www.edmunds.com/kia/sportage-plug-in-hybrid/2026/features-specs/",
+    "note": "Consumer Reports measured 31 mpg with the battery empty."
+   },
+   "img_credit": {
+    "author": "Alexander Migl",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kia_Sportage_Plug-in-Hybrid_(NQ5)_1X7A0317.jpg"
+   }
+  },
+  "rx450h": {
+   "name": "Lexus RX 450h",
+   "short": "RX 450h",
+   "make": "Lexus",
+   "pt": "Hybrid",
+   "size": "Midsize",
+   "years": [
+    2022
+   ],
+   "trim": "Luxury + Cold Weather + Nav/Mark Levinson",
+   "step": "Luxury + Cold Weather + Navigation",
+   "confirm": "Heated/ventilated fronts, HUD, Panoramic View Monitor are separate options",
+   "lux": [
+    2.4,
+    2.2,
+    2.0,
+    1.2
+   ],
+   "luxnote": "Semi-aniline leather, Mark Levinson 15-speaker audio, Cold Weather Package. Older interface with a Remote Touch touchpad, which lowers the ease-of-use score.",
+   "spec": {
+    "rearleg": 38.0,
+    "rearhead": 38.2,
+    "cargo": 16.0,
+    "maxcargo": 32.7,
+    "seats": 5,
+    "len": 192.5,
+    "mpg": "30 mpg"
+   },
+   "spec_src": "https://www.edmunds.com/lexus/rx-450h/2022/features-specs/",
+   "seat": "Not in the Cars.com car-seat report cards",
+   "seat_src": "",
+   "trim_src": "https://www.lexus.com/content/dam/lexus/documents/brochures/models/2022/MY22-Lexus-RX-Brochure.pdf",
+   "cc": {
+    "mk": "lexus",
+    "md": [
+     "lexus-rx_450h"
+    ],
+    "tr": [
+     "lexus-rx_450h-base",
+     "lexus-rx_450h-awd"
+    ]
+   },
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/LEXUS_RX_450h_%28AL20%29_China_%2812%29.jpg/960px-LEXUS_RX_450h_%28AL20%29_China_%2812%29.jpg",
+   "fuel": {
+    "t": "hev",
+    "mpg": 30,
+    "gas": "regular"
+   },
+   "img_credit": {
+    "author": "Dinkun Chen",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:LEXUS_RX_450h_(AL20)_China_(12).jpg"
+   }
+  },
+  "crvh": {
+   "name": "Honda CR-V Hybrid",
+   "short": "CR-V Hybrid",
+   "make": "Honda",
+   "pt": "Hybrid",
+   "size": "Compact",
+   "years": [
+    2025,
+    2026
+   ],
+   "trim": "Sport Touring AWD",
+   "step": "Sport-L AWD (loses Bose, heated wheel and heated rear seats)",
+   "confirm": "IIHS updated frontal test is Poor for the rear passenger. Sport Touring is AWD-only.",
+   "lux": [
+    1.5,
+    1.6,
+    1.6,
+    2.1
+   ],
+   "luxnote": "Leather, heated front seats, heated rear outboard seats, heated wheel, 12-speaker Bose, 9-in touchscreen with wireless CarPlay. No ventilated seats. Physical climate controls make it easy to use.",
+   "spec": {
+    "rearleg": 41,
+    "rearhead": 38,
+    "cargo": 36.3,
+    "maxcargo": 76.5,
+    "seats": 5,
+    "len": 185,
+    "mpg": "37 mpg"
+   },
+   "spec_src": "https://www.cars.com/research/honda-cr_v_hybrid-2025/specs/",
+   "seat": "Car-seat fit not checked yet (not in the Cars.com report cards we used).",
+   "seat_src": "",
+   "trim_src": "https://www.cars.com/research/honda-cr_v_hybrid-2025/specs/",
+   "cc": {
+    "mk": "honda",
+    "md": [
+     "honda-cr_v_hybrid"
+    ],
+    "tr": [
+     "honda-cr_v_hybrid-sport_touring",
+     "honda-cr_v_hybrid-sport_touring_awd"
+    ]
+   },
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/HONDA_CR-V_HYBRID_SIXTH_GENERATION_China.jpg/960px-HONDA_CR-V_HYBRID_SIXTH_GENERATION_China.jpg",
+   "fuel": {
+    "t": "hev",
+    "mpg": 37,
+    "gas": "regular"
+   },
+   "img_credit": {
+    "author": "Dinkun Chen",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:HONDA_CR-V_HYBRID_SIXTH_GENERATION_China.jpg"
+   }
+  },
+  "ux": {
+   "name": "Lexus UX 250h",
+   "short": "UX 250h",
+   "make": "Lexus",
+   "pt": "Hybrid",
+   "size": "Subcompact",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "trim": "Premium (2023–24) / Luxury (2022)",
+   "step": "Base with Premium-equivalent options",
+   "confirm": "Smallest rear seat in the project (about 33 in of legroom). 2022 uses the older touchpad interface. IIHS updated frontal test is Marginal for 2023–24.",
+   "lux": [
+    1.7,
+    1.6,
+    1.5,
+    1.8
+   ],
+   "luxnote": "NuLuxe (synthetic leather) or leather on 2022 Luxury, heated and ventilated front seats, heated wheel. 2023–24 get a 12.3-in touchscreen; 2022 keeps the Remote Touch touchpad. Very small rear seat and cargo area.",
+   "spec": {
+    "rearleg": 33,
+    "rearhead": 36,
+    "cargo": 17,
+    "maxcargo": 33,
+    "seats": 5,
+    "len": 177,
+    "mpg": "42 mpg"
+   },
+   "spec_src": "https://www.cars.com/research/lexus-ux_250h-2023/specs/",
+   "seat": "Car-seat fit not checked yet (not in the Cars.com report cards we used).",
+   "seat_src": "",
+   "trim_src": "https://www.cars.com/research/lexus-ux_250h-2023/specs/",
+   "cc": {
+    "mk": "lexus",
+    "md": [
+     "lexus-ux_250h"
+    ],
+    "tr": [
+     "lexus-ux_250h-luxury",
+     "lexus-ux_250h-premium"
+    ]
+   },
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Lexus_UX_250h_1X7A0837.jpg/960px-Lexus_UX_250h_1X7A0837.jpg",
+   "fuel": {
+    "t": "hev",
+    "mpg": 42,
+    "gas": "regular"
+   },
+   "img_credit": {
+    "author": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lexus_UX_250h_1X7A0837.jpg"
+   }
+  },
+  "grandhighlanderh": {
+   "name": "Toyota Grand Highlander Hybrid",
+   "short": "Grand Highl. Hyb",
+   "make": "Toyota",
+   "pt": "Hybrid",
+   "size": "3-row",
+   "years": [
+    2024
+   ],
+   "trim": "Hybrid Limited",
+   "step": "Hybrid XLE",
+   "confirm": "2.5L hybrid, not Hybrid MAX. Platinum and Hybrid MAX trims price over $50k. Only 2024 is under $50k at this trim.",
+   "lux": [
+    1.8,
+    2.1,
+    1.9,
+    2.0
+   ],
+   "luxnote": "Leather, heated and ventilated front seats, heated second-row seats, heated wheel, 12.3-in screen, JBL audio. Biggest cabin and cargo area in the project.",
+   "spec": {
+    "rearleg": 40,
+    "rearhead": 40,
+    "cargo": 58,
+    "maxcargo": 98,
+    "seats": 7,
+    "len": 201,
+    "mpg": "36 mpg"
+   },
+   "spec_src": "https://www.cars.com/research/toyota-grand_highlander_hybrid-2024/specs/",
+   "seat": "Car-seat fit not checked yet (not in the Cars.com report cards we used).",
+   "seat_src": "",
+   "trim_src": "https://www.cars.com/research/toyota-grand_highlander_hybrid-2024/specs/",
+   "cc": {
+    "mk": "toyota",
+    "md": [
+     "toyota-grand_highlander_hybrid"
+    ],
+    "tr": [
+     "toyota-grand_highlander_hybrid-limited"
+    ]
+   },
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/24_Toyota_Grand_Highlander_Hybrid_MAX_Platinum.jpg/960px-24_Toyota_Grand_Highlander_Hybrid_MAX_Platinum.jpg",
+   "fuel": {
+    "t": "hev",
+    "mpg": 36,
+    "gas": "regular"
+   },
+   "img_credit": {
+    "author": "HJUdall",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:24_Toyota_Grand_Highlander_Hybrid_MAX_Platinum.jpg"
+   }
+  },
+  "sorentoh": {
+   "name": "Kia Sorento Hybrid",
+   "short": "Sorento Hybrid",
+   "make": "Kia",
+   "pt": "Hybrid",
+   "size": "3-row",
+   "years": [
+    2022
+   ],
+   "trim": "EX AWD",
+   "step": "S AWD",
+   "confirm": "Must be AWD (FWD was standard). EX headlights rated Poor by IIHS; the award needs SX-level lights, which the hybrid does not offer.",
+   "lux": [
+    1.3,
+    1.6,
+    1.4,
+    1.9
+   ],
+   "luxnote": "SynTex (synthetic leather), heated and ventilated front seats, heated wheel, 10.25-in screen with nav. Six seats with second-row captain’s chairs.",
+   "spec": {
+    "rearleg": 41,
+    "rearhead": 39,
+    "cargo": 38.5,
+    "maxcargo": 75.5,
+    "seats": 6,
+    "len": 189,
+    "mpg": "35 mpg"
+   },
+   "spec_src": "https://www.cars.com/research/kia-sorento_hybrid-2022/specs/",
+   "seat": "Car-seat fit not checked yet (not in the Cars.com report cards we used).",
+   "seat_src": "",
+   "trim_src": "https://www.kiamedia.com/us/en/models/sorento/2022",
+   "cc": {
+    "mk": "kia",
+    "md": [
+     "kia-sorento_hybrid"
+    ],
+    "tr": [
+     "kia-sorento_hybrid-ex"
+    ],
+    "dt": "all_wheel_drive"
+   },
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/00_KIA_SORENTO_HEV_1.jpg/960px-00_KIA_SORENTO_HEV_1.jpg",
+   "fuel": {
+    "t": "hev",
+    "mpg": 35,
+    "gas": "regular"
+   },
+   "img_credit": {
+    "author": "Benespit",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:00_KIA_SORENTO_HEV_1.jpg"
+   }
+  },
+  "outlanderphev": {
+   "name": "Mitsubishi Outlander PHEV",
+   "short": "Outlander PHEV",
+   "make": "Mitsubishi",
+   "pt": "Plug-in",
+   "size": "3-row",
+   "years": [
+    2023
+   ],
+   "trim": "SEL (Premium Pkg)",
+   "step": "SEL without the Premium Package",
+   "confirm": "Verify the Premium Package on the sticker. Third row is very small.",
+   "lux": [
+    1.7,
+    1.7,
+    1.8,
+    1.7
+   ],
+   "luxnote": "Semi-aniline leather, heated front and rear seats, heated wheel, Bose audio, 12.3-in digital gauges, head-up display. About 38 mi of electric range.",
+   "spec": {
+    "rearleg": 38,
+    "rearhead": 39,
+    "cargo": 34,
+    "maxcargo": 80,
+    "seats": 7,
+    "len": 185,
+    "mpg": "26 mpg + 38 mi EV"
+   },
+   "spec_src": "https://www.cars.com/research/mitsubishi-outlander_phev-2023/specs/",
+   "seat": "Car-seat fit not checked yet (not in the Cars.com report cards we used).",
+   "seat_src": "",
+   "trim_src": "https://www.cars.com/research/mitsubishi-outlander_phev-2023/specs/",
+   "cc": {
+    "mk": "mitsubishi",
+    "md": [
+     "mitsubishi-outlander_phev"
+    ],
+    "tr": [
+     "mitsubishi-outlander_phev-sel"
+    ]
+   },
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/The_frontview_of_Mitsubishi_OUTLANDER_PHEV_%285LA-GN0W%29_with_open_hatch.jpg/960px-The_frontview_of_Mitsubishi_OUTLANDER_PHEV_%285LA-GN0W%29_with_open_hatch.jpg",
+   "fuel": {
+    "t": "phev",
+    "er": 38,
+    "mpg": 26,
+    "kwh": 53,
+    "gas": "regular"
+   },
+   "img_credit": {
+    "author": "Tokumeigakarinoaoshima",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_frontview_of_Mitsubishi_OUTLANDER_PHEV_(5LA-GN0W)_with_open_hatch.jpg"
+   }
+  },
+  "x5phev": {
+   "name": "BMW X5 xDrive45e",
+   "short": "X5 45e",
+   "make": "BMW",
+   "pt": "Plug-in",
+   "size": "Midsize",
+   "years": [
+    2023
+   ],
+   "trim": "xDrive45e + Driving Assistance Professional",
+   "step": "None: skip cars without the package",
+   "confirm": "Adaptive cruise and lane keeping need the optional Driving Assistance Professional Package. Many used 45e cars lack it. Premium gas.",
+   "lux": [
+    2.3,
+    1.6,
+    2.1,
+    1.6
+   ],
+   "luxnote": "Vernasca leather, heated front seats, 12.3-in iDrive 7 screens, Harman Kardon. Heated rear seats and wheel are optional. Costly to maintain out of warranty.",
+   "spec": {
+    "rearleg": 37,
+    "rearhead": 39,
+    "cargo": 33,
+    "maxcargo": 72,
+    "seats": 5,
+    "len": 194,
+    "mpg": "20 mpg + 30 mi EV"
+   },
+   "spec_src": "https://www.cars.com/research/bmw-x5_phev-2023/specs/",
+   "seat": "Car-seat fit not checked yet (not in the Cars.com report cards we used).",
+   "seat_src": "",
+   "trim_src": "https://www.cars.com/research/bmw-x5_phev-2023/specs/",
+   "cc": {
+    "mk": "bmw",
+    "md": [
+     "bmw-x5_phev"
+    ],
+    "tr": [
+     "bmw-x5_phev-xdrive45e"
+    ]
+   },
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/22_BMW_X5_xDrive45e_PHEV.jpg/960px-22_BMW_X5_xDrive45e_PHEV.jpg",
+   "fuel": {
+    "t": "phev",
+    "er": 30,
+    "mpg": 20,
+    "kwh": 67,
+    "gas": "premium"
+   },
+   "img_credit": {
+    "author": "HJUdall",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:22_BMW_X5_xDrive45e_PHEV.jpg"
+   }
+  },
+  "crosstrekh": {
+   "name": "Subaru Crosstrek Hybrid",
+   "short": "Crosstrek Hyb",
+   "make": "Subaru",
+   "pt": "Hybrid",
+   "size": "Subcompact",
+   "years": [
+    2026
+   ],
+   "trim": "Limited Hybrid",
+   "step": "Sport Hybrid",
+   "confirm": "Subcompact: small cargo area. No ventilated or heated rear seats.",
+   "lux": [
+    1.2,
+    1.2,
+    1.4,
+    1.7
+   ],
+   "luxnote": "Leather, heated front seats, 11.6-in touchscreen, EyeSight. No ventilated seats or heated rear seats.",
+   "spec": {
+    "rearleg": 37,
+    "rearhead": 38,
+    "cargo": 19,
+    "maxcargo": 51,
+    "seats": 5,
+    "len": 176,
+    "mpg": "36 mpg"
+   },
+   "spec_src": "https://www.cars.com/research/subaru-crosstrek_hybrid-2026/specs/",
+   "seat": "Car-seat fit not checked yet (not in the Cars.com report cards we used).",
+   "seat_src": "",
+   "trim_src": "https://www.cars.com/research/subaru-crosstrek_hybrid-2026/specs/",
+   "cc": {
+    "mk": "subaru",
+    "md": [
+     "subaru-crosstrek_hybrid"
+    ],
+    "tr": [
+     "subaru-crosstrek_hybrid-limited"
+    ]
+   },
+   "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/SUBARU_CROSSTREK_%28GU%29_China_%285%29.jpg/960px-SUBARU_CROSSTREK_%28GU%29_China_%285%29.jpg",
+   "fuel": {
+    "t": "hev",
+    "mpg": 36,
+    "gas": "regular"
+   },
+   "img_credit": {
+    "author": "Dinkun Chen",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:SUBARU_CROSSTREK_(GU)_China_(5).jpg"
+   }
+  }
+ },
+ "my": [
+  {
+   "id": "nx350h",
+   "year": 2023,
+   "iihs": "TSP+",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/lexus/nx-plug-in-hybrid-4-door-suv/2023",
+   "iihs_note": "Source page is for the NX Plug-In Hybrid. Updated side is Good overall, but rear-passenger head protection is inadequate; updated moderate-overlap rating not shown.",
+   "nhtsa": "Not Rated",
+   "cr": 3,
+   "cr_text": "“The 2023 NX Hybrid has about average reliability compared to other cars from the same model year.”",
+   "cr_url": "https://www.consumerreports.org/cars/lexus/nx-hybrid/2023/reliability/",
+   "overlap": "Not tested",
+   "pr": {
+    "ne": {
+     "n": 0,
+     "med": null,
+     "mi": null
+    },
+    "nat": {
+     "n": 7,
+     "med": 44727,
+     "mi": 41597
+    }
+   }
+  },
+  {
+   "id": "nx450hplus",
+   "year": 2023,
+   "iihs": "TSP+",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/lexus/nx-plug-in-hybrid-4-door-suv/2023",
+   "iihs_note": "Updated side test Good, but rear passenger head protection was inadequate. Updated moderate-overlap rating is not shown; qualifying award trims/configurations are unspecified.",
+   "nhtsa": "Not Rated",
+   "cr": 3,
+   "cr_text": "“The 2023 NX Plug-in Hybrid has about average reliability compared to other cars from the same model year.”",
+   "cr_url": "https://www.consumerreports.org/cars/lexus/nx-plug-in-hybrid/2023/reliability/",
+   "overlap": "Not tested",
+   "pr": {
+    "ne": {
+     "n": 0,
+     "med": null,
+     "mi": null
+    },
+    "nat": {
+     "n": 1,
+     "med": 41587,
+     "mi": 42509
+    }
+   }
+  },
+  {
+   "id": "crownsignia",
+   "year": 2025,
+   "iihs": "TSP",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/toyota/crown-signia-4-door-suv/2025",
+   "iihs_note": "Updated moderate-overlap rear-passenger test is not listed; overall small-overlap ratings are not displayed. Headlights are Good for all trims; award eligibility details are unstated.",
+   "nhtsa": "Not Rated",
+   "cr": 4,
+   "cr_text": "The 2025 Crown Signia is more reliable than other cars from the same model year.",
+   "cr_url": "https://www.consumerreports.org/cars/toyota/crown-signia/2025/reliability/",
+   "overlap": "Not tested",
+   "pr": {
+    "ne": {
+     "n": 2,
+     "med": 44273,
+     "mi": 16198
+    },
+    "nat": {
+     "n": 109,
+     "med": 45822,
+     "mi": 15174
+    }
+   }
+  },
+  {
+   "id": "venza",
+   "year": 2023,
+   "iihs": "TSP",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/toyota/venza-4-door-suv/2023",
+   "iihs_note": "Updated moderate-overlap result is Marginal; rear-passenger head/neck is Good, with other rear measures unrated. Award-specific headlights and build dates are unspecified.",
+   "nhtsa": "5",
+   "cr": 5,
+   "cr_text": "The 2023 Venza is much more reliable than other cars from the same model year.",
+   "cr_url": "https://www.consumerreports.org/cars/toyota/venza/2023/reliability/",
+   "overlap": "Marginal",
+   "pr": {
+    "ne": {
+     "n": 2,
+     "med": 36010,
+     "mi": 36044
+    },
+    "nat": {
+     "n": 35,
+     "med": 37500,
+     "mi": 34582
+    }
+   }
+  },
+  {
+   "id": "highlanderh",
+   "year": 2022,
+   "iihs": "TSP+",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/toyota/highlander-4-door-suv/2022",
+   "iihs_note": "Updated moderate overlap: Marginal overall, rear head/neck Acceptable. Updated side Good, driver pelvis Marginal. Platinum headlights Good; award trim applicability is unspecified.",
+   "nhtsa": "5",
+   "cr": 3,
+   "cr_text": "The 2022 Highlander Hybrid has about average reliability compared to other cars from the same model year.",
+   "cr_url": "https://www.consumerreports.org/cars/toyota/highlander-hybrid/2022/reliability/",
+   "overlap": "Marginal",
+   "pr": {
+    "ne": {
+     "n": 2,
+     "med": 42382,
+     "mi": 35881
+    },
+    "nat": {
+     "n": 8,
+     "med": 43080,
+     "mi": 35881
+    }
+   }
+  },
+  {
+   "id": "cx50h",
+   "year": 2026,
+   "iihs": "TSP+",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/mazda/cx-50-4-door-suv/2026",
+   "iihs_note": "Updated moderate overlap and side tests are Good; side driver pelvis is Acceptable. Hybrid Premium Plus headlights are Good. Award-specific trim/build restrictions are not stated.",
+   "nhtsa": "5",
+   "cr": 2,
+   "cr_text": "“We expect the 2026 CX-50 Hybrid will be less reliable than the average new car.”",
+   "cr_url": "https://www.consumerreports.org/cars/mazda/cx-50-hybrid/2026/reliability/",
+   "overlap": "Good",
+   "pr": {
+    "ne": {
+     "n": 4,
+     "med": 40014,
+     "mi": 4551
+    },
+    "nat": {
+     "n": 97,
+     "med": 38128,
+     "mi": 5453
+    }
+   }
+  },
+  {
+   "id": "foresterh",
+   "year": 2026,
+   "iihs": "TSP+",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/subaru/forester-4-door-suv/2026",
+   "iihs_note": "Award applicability to trim is unstated. Updated moderate overlap and side are Good; side structure is Acceptable. Headlights are Good for all trims.",
+   "nhtsa": "5",
+   "cr": 4,
+   "cr_text": "“We expect the 2026 Forester Hybrid will be more reliable than the average new car.”",
+   "cr_url": "https://www.consumerreports.org/cars/subaru/forester-hybrid/2026/reliability/",
+   "overlap": "Good",
+   "pr": {
+    "ne": {
+     "n": 0,
+     "med": null,
+     "mi": null
+    },
+    "nat": {
+     "n": 13,
+     "med": 39498,
+     "mi": 2464
+    }
+   }
+  },
+  {
+   "id": "xc60t8",
+   "year": 2022,
+   "iihs": "TSP+",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/volvo/xc60-4-door-suv/2022",
+   "iihs_note": "Updated moderate-overlap rear-passenger rating not provided; updated side test Acceptable. Headlights Acceptable, all trims; no award-specific trim/build conditions stated.",
+   "nhtsa": "n/a",
+   "cr": 2,
+   "cr_text": "“The 2022 XC60 Plug-in Hybrid is less reliable than other cars from the same model year.”",
+   "cr_url": "https://www.consumerreports.org/cars/volvo/xc60-plug-in-hybrid/2022/reliability/",
+   "overlap": "Not tested",
+   "pr": {
+    "ne": {
+     "n": 1,
+     "med": 33974,
+     "mi": 26089
+    },
+    "nat": {
+     "n": 11,
+     "med": 32300,
+     "mi": 33417
+    }
+   }
+  },
+  {
+   "id": "xc60t8",
+   "year": 2023,
+   "iihs": "TSP",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/volvo/xc60-4-door-suv/2023",
+   "iihs_note": "Updated moderate-overlap Good; rear head/neck Good, other listed rear measures unreported. Updated side Acceptable. Headlights Acceptable, all trims; award conditions not specified.",
+   "nhtsa": "Not Rated",
+   "cr": 2,
+   "cr_text": "“The 2023 XC60 Plug-in Hybrid is less reliable than other cars from the same model year.”",
+   "cr_url": "https://www.consumerreports.org/cars/volvo/xc60-plug-in-hybrid/2023/reliability/",
+   "overlap": "Good",
+   "pr": {
+    "ne": {
+     "n": 4,
+     "med": 41757,
+     "mi": 31639
+    },
+    "nat": {
+     "n": 33,
+     "med": 42673,
+     "mi": 28315
+    }
+   }
+  },
+  {
+   "id": "sportageh",
+   "year": 2026,
+   "iihs": "TSP+",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/kia/sportage-4-door-suv/2026",
+   "iihs_note": "TSP+ and updated moderate-overlap Good (incl. rear passenger head/neck) apply only to vehicles built after May 2025. Updated side Good. Headlights Good on SX-Prestige. Pedestrian AEB Good.",
+   "nhtsa": "5",
+   "cr": 3,
+   "cr_text": "“We expect the 2026 Sportage Hybrid will have about average reliability when compared to the average new car.”",
+   "cr_url": "https://www.consumerreports.org/cars/kia/sportage-hybrid/2026/reliability/",
+   "overlap": "Good",
+   "pr": {
+    "ne": {
+     "n": 2,
+     "med": 38284,
+     "mi": 6008
+    },
+    "nat": {
+     "n": 54,
+     "med": 37146,
+     "mi": 8249
+    }
+   }
+  },
+  {
+   "id": "sportagephev",
+   "year": 2026,
+   "iihs": "TSP+",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/kia/sportage-4-door-suv/2026",
+   "iihs_note": "Sportage-wide award: TSP+ and updated moderate-overlap Good apply to vehicles built after May 2025. IIHS does not split by powertrain. Headlight rating is not listed for the plug-in X-Line Prestige.",
+   "nhtsa": "Not rated",
+   "cr": 3,
+   "cr_text": "“We expect the 2026 Sportage Plug-in Hybrid will have about average reliability when compared to the average new car.”",
+   "cr_url": "https://www.consumerreports.org/cars/kia/sportage-plug-in-hybrid/2026/reliability/",
+   "overlap": "Good",
+   "pr": {
+    "ne": {
+     "n": 0,
+     "med": null,
+     "mi": null
+    },
+    "nat": {
+     "n": 9,
+     "med": 41385,
+     "mi": 4711
+    }
+   }
+  },
+  {
+   "id": "sportageh",
+   "year": 2027,
+   "iihs": "TSP+",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/kia/sportage-4-door-suv/2027",
+   "iihs_note": "Top Safety Pick+. Updated moderate-overlap rating is Good, including rear-passenger head/neck, for 2026–27 models built after May 2025.",
+   "nhtsa": "5",
+   "cr": 3,
+   "cr_text": "Consumer Reports has not posted a 2027 verdict yet. Score carried over from the 2026 Sportage Hybrid (about average), which is unchanged for 2027.",
+   "cr_url": "https://www.consumerreports.org/cars/kia/sportage-hybrid/2026/reliability/",
+   "overlap": "Good",
+   "new": true,
+   "pr": {
+    "ne": {
+     "n": 42,
+     "med": 40382,
+     "mi": 0
+    },
+    "nat": {
+     "n": 717,
+     "med": 40648,
+     "mi": 0
+    }
+   }
+  },
+  {
+   "id": "rx450h",
+   "year": 2022,
+   "iihs": "TSP",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/lexus/rx/2022",
+   "iihs_note": "Award applies only with specific headlights, but qualifying configurations are not explicitly identified. Updated moderate-overlap rear-passenger and side tests are not shown; original tests are rated G. Headlight ratings vary by configuration.",
+   "nhtsa": "4",
+   "cr": 4,
+   "cr_text": "“The 2022 RX Hybrid is more reliable than other cars from the same model year.”",
+   "cr_url": "https://www.consumerreports.org/cars/lexus/rx-hybrid/2022/reliability/",
+   "overlap": "Not tested",
+   "pr": {
+    "ne": {
+     "n": 1,
+     "med": 50486,
+     "mi": 29389
+    },
+    "nat": {
+     "n": 25,
+     "med": 45998,
+     "mi": 35655
+    }
+   }
+  },
+  {
+   "id": "nx350h",
+   "year": 2022,
+   "iihs": "TSP+",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/lexus/nx-4-door-suv/2022",
+   "iihs_note": "Updated moderate-overlap rear-passenger and updated side ratings are not provided; original tests and all listed headlight configurations are Good. Award conditions unspecified.",
+   "nhtsa": "Not Rated",
+   "cr": 4,
+   "cr_text": "“The 2022 NX Hybrid is more reliable than other cars from the same model year.”",
+   "cr_url": "https://www.consumerreports.org/cars/lexus/nx-hybrid/2022/reliability/",
+   "overlap": "Not tested",
+   "pr": {
+    "ne": {
+     "n": 0,
+     "med": null,
+     "mi": null
+    },
+    "nat": {
+     "n": 5,
+     "med": 44998,
+     "mi": 39963
+    }
+   }
+  },
+  {
+   "id": "nx350h",
+   "year": 2024,
+   "iihs": "TSP",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/lexus/nx/2024",
+   "iihs_note": "Updated moderate overlap is Acceptable; updated side and small-overlap ratings are Good. Listed headlight configurations are Good; award restrictions unspecified.",
+   "nhtsa": "Not Rated",
+   "cr": 4,
+   "cr_text": "“The 2024 NX Hybrid is more reliable than other cars from the same model year.”",
+   "cr_url": "https://www.consumerreports.org/cars/lexus/nx-hybrid/2024/reliability/",
+   "overlap": "Acceptable",
+   "pr": {
+    "ne": {
+     "n": 1,
+     "med": 54998,
+     "mi": 13892
+    },
+    "nat": {
+     "n": 38,
+     "med": 49628,
+     "mi": 27208
+    }
+   }
+  },
+  {
+   "id": "crownsignia",
+   "year": 2026,
+   "iihs": "Unknown",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/toyota/crown-signia-4-door-suv/2026",
+   "iihs_note": "No award is stated. Updated moderate overlap is Marginal; rear head/neck is Good, while other listed rear-passenger measures are unrated. Headlights are Good for all trims.",
+   "nhtsa": "Not Rated",
+   "cr": 4,
+   "cr_text": "“We expect the 2026 Crown Signia will be more reliable than the average new car.”",
+   "cr_url": "https://www.consumerreports.org/cars/toyota/crown-signia/2026/reliability/",
+   "overlap": "Marginal",
+   "pr": {
+    "ne": {
+     "n": 1,
+     "med": 51069,
+     "mi": 946
+    },
+    "nat": {
+     "n": 45,
+     "med": 49489,
+     "mi": 2460
+    }
+   }
+  },
+  {
+   "id": "venza",
+   "year": 2022,
+   "iihs": "TSP",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/toyota/venza-4-door-suv/2022",
+   "iihs_note": "Updated moderate-overlap rear-passenger rating not shown. Award headlight conditions are unspecified; Limited headlights are Acceptable, while LE headlights are Marginal.",
+   "nhtsa": "5",
+   "cr": 4,
+   "cr_text": "“The 2022 Venza is more reliable than other cars from the same model year.”",
+   "cr_url": "https://www.consumerreports.org/cars/toyota/venza/2022/reliability/",
+   "overlap": "Not tested",
+   "pr": {
+    "ne": {
+     "n": 0,
+     "med": null,
+     "mi": null
+    },
+    "nat": {
+     "n": 13,
+     "med": 34379,
+     "mi": 36129
+    }
+   }
+  },
+  {
+   "id": "venza",
+   "year": 2024,
+   "iihs": "TSP",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/toyota/venza-4-door-suv/2024",
+   "iihs_note": "Updated moderate-overlap result is Marginal; rear-passenger head/neck is Good. Headlights are Acceptable for all trims; award-specific conditions are unspecified.",
+   "nhtsa": "5",
+   "cr": 5,
+   "cr_text": "“The 2024 Venza is much more reliable than other cars from the same model year.”",
+   "cr_url": "https://www.consumerreports.org/cars/toyota/venza/2024/reliability/",
+   "overlap": "Marginal",
+   "pr": {
+    "ne": {
+     "n": 2,
+     "med": 42290,
+     "mi": 21329
+    },
+    "nat": {
+     "n": 41,
+     "med": 39975,
+     "mi": 28957
+    }
+   }
+  },
+  {
+   "id": "highlanderh",
+   "year": 2023,
+   "iihs": "TSP+",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/toyota/highlander-4-door-suv/2023",
+   "iihs_note": "Updated moderate overlap: Marginal overall, rear head/neck Acceptable. Updated side Good, driver pelvis Marginal. Hybrid Platinum headlights Good; award trim applicability is unspecified.",
+   "nhtsa": "5",
+   "cr": 4,
+   "cr_text": "“The 2023 Highlander Hybrid is more reliable than other cars from the same model year.”",
+   "cr_url": "https://www.consumerreports.org/cars/toyota/highlander-hybrid/2023/reliability/",
+   "overlap": "Marginal",
+   "pr": {
+    "ne": {
+     "n": 1,
+     "med": 44874,
+     "mi": 48321
+    },
+    "nat": {
+     "n": 29,
+     "med": 48345,
+     "mi": 37490
+    }
+   }
+  },
+  {
+   "id": "foresterh",
+   "year": 2025,
+   "iihs": "TSP",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/subaru/forester-4-door-suv/2025",
+   "iihs_note": "Award excludes Wilderness; updated moderate overlap is Acceptable. Headlight overall rating is blank, including for Touring; ratings are not hybrid-specific.",
+   "nhtsa": "5",
+   "cr": 4,
+   "cr_text": "“The 2025 Forester Hybrid is more reliable than other cars from the same model year.”",
+   "cr_url": "https://www.consumerreports.org/cars/subaru/forester-hybrid/2025/reliability/",
+   "overlap": "Acceptable",
+   "pr": {
+    "ne": {
+     "n": 7,
+     "med": 39841,
+     "mi": 6769
+    },
+    "nat": {
+     "n": 63,
+     "med": 38387,
+     "mi": 9539
+    }
+   }
+  },
+  {
+   "id": "sportageh",
+   "year": 2024,
+   "iihs": "TSP",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/kia/sportage-4-door-suv/2024",
+   "iihs_note": "Updated rear-passenger frontal test not listed for 2024. Updated side Good; headlights Acceptable on all trims.",
+   "nhtsa": "5",
+   "overlap": "Not tested",
+   "cr": 5,
+   "cr_text": "“The 2024 Sportage Hybrid is much more reliable than other cars from the same model year.”",
+   "cr_url": "https://www.consumerreports.org/cars/kia/sportage-hybrid/2024/reliability/",
+   "pr": {
+    "ne": {
+     "n": 2,
+     "med": 33848,
+     "mi": 20756
+    },
+    "nat": {
+     "n": 22,
+     "med": 32879,
+     "mi": 30682
+    },
+    "date": "Nov 7, 2026"
+   }
+  },
+  {
+   "id": "sportagephev",
+   "year": 2024,
+   "iihs": "TSP",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/kia/sportage-4-door-suv/2024",
+   "iihs_note": "Updated rear-passenger frontal test not listed. Original moderate overlap Good, updated side Good, headlights Acceptable.",
+   "nhtsa": "Not rated",
+   "overlap": "Not tested",
+   "cr": 4,
+   "cr_text": "“The 2024 Sportage Plug-in Hybrid is more reliable than other cars from the same model year.”",
+   "cr_url": "https://www.consumerreports.org/cars/kia/sportage-plug-in-hybrid/2024/reliability/",
+   "pr": {
+    "ne": {
+     "n": 4,
+     "med": 32716,
+     "mi": 28426
+    },
+    "nat": {
+     "n": 50,
+     "med": 32928,
+     "mi": 22422
+    },
+    "date": "Nov 7, 2026"
+   }
+  },
+  {
+   "id": "sportagephev",
+   "year": 2025,
+   "iihs": "TSP",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/kia/sportage-4-door-suv/2025",
+   "iihs_note": "Updated rear-passenger frontal test not listed for 2025 builds. Updated side Good; headlights Acceptable.",
+   "nhtsa": "Not rated",
+   "overlap": "Not tested",
+   "cr": 4,
+   "cr_text": "“The 2025 Sportage Plug-in Hybrid is more reliable than other cars from the same model year.”",
+   "cr_url": "https://www.consumerreports.org/cars/kia/sportage-plug-in-hybrid/2025/reliability/",
+   "pr": {
+    "ne": {
+     "n": 5,
+     "med": 33690,
+     "mi": 30865
+    },
+    "nat": {
+     "n": 46,
+     "med": 35996,
+     "mi": 15963
+    },
+    "date": "Nov 7, 2026"
+   }
+  },
+  {
+   "id": "crvh",
+   "year": 2025,
+   "iihs": "TSP",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/honda/cr-v-4-door-suv/2025",
+   "iihs_note": "Updated moderate-overlap test is Poor overall (rear passenger). Headlights Good on all trims.",
+   "nhtsa": "5",
+   "overlap": "Poor",
+   "cr": 4,
+   "cr_text": "“The 2025 CR-V Hybrid is more reliable than other cars from the same model year.”",
+   "cr_url": "https://www.consumerreports.org/cars/honda/cr-v-hybrid/2025/reliability/",
+   "pr": {
+    "ne": {
+     "n": 20,
+     "med": 38995,
+     "mi": 22606
+    },
+    "nat": {
+     "n": 308,
+     "med": 37991,
+     "mi": 24998
+    },
+    "date": "Nov 7, 2026"
+   }
+  },
+  {
+   "id": "crvh",
+   "year": 2026,
+   "iihs": "None",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/honda/cr-v-4-door-suv/2026",
+   "iihs_note": "No award. Updated moderate-overlap test is Poor overall (rear passenger). Headlights Good on all trims.",
+   "nhtsa": "5",
+   "overlap": "Poor",
+   "cr": 4,
+   "cr_text": "“We expect the 2026 CR-V Hybrid will be more reliable than the average new car.”",
+   "cr_url": "https://www.consumerreports.org/cars/honda/cr-v-hybrid/2026/reliability/",
+   "pr": {
+    "ne": {
+     "n": 13,
+     "med": 41695,
+     "mi": 8854
+    },
+    "nat": {
+     "n": 274,
+     "med": 41094,
+     "mi": 7079
+    },
+    "date": "Nov 7, 2026"
+   }
+  },
+  {
+   "id": "ux",
+   "year": 2022,
+   "iihs": "TSP",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/lexus/ux-4-door-suv/2022",
+   "iihs_note": "Award only with the Triple Beam LED headlamp package. Updated rear-passenger test not shown.",
+   "nhtsa": "5",
+   "overlap": "Not tested",
+   "cr": 4,
+   "cr_text": "“The 2022 UX is more reliable than other cars from the same model year.”",
+   "cr_url": "https://www.consumerreports.org/cars/lexus/ux/2022/reliability/",
+   "pr": {
+    "ne": {
+     "n": 0,
+     "med": null,
+     "mi": null
+    },
+    "nat": {
+     "n": 1,
+     "med": 34998,
+     "mi": 10398
+    },
+    "date": "Nov 7, 2026"
+   }
+  },
+  {
+   "id": "ux",
+   "year": 2023,
+   "iihs": "TSP+",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/lexus/ux-4-door-suv/2023",
+   "iihs_note": "Updated moderate-overlap test Marginal overall; rear head/neck Good. Updated side and small overlap Good.",
+   "nhtsa": "5",
+   "overlap": "Marginal",
+   "cr": 5,
+   "cr_text": "“The 2023 UX is much more reliable than other cars from the same model year.”",
+   "cr_url": "https://www.consumerreports.org/cars/lexus/ux/2023/reliability/",
+   "pr": {
+    "ne": {
+     "n": 1,
+     "med": 35500,
+     "mi": 7608
+    },
+    "nat": {
+     "n": 6,
+     "med": 35749,
+     "mi": 22768
+    },
+    "date": "Nov 7, 2026"
+   }
+  },
+  {
+   "id": "ux",
+   "year": 2024,
+   "iihs": "TSP",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/lexus/ux-4-door-suv/2024",
+   "iihs_note": "Updated moderate-overlap test Marginal overall; rear head/neck Good.",
+   "nhtsa": "5",
+   "overlap": "Marginal",
+   "cr": 4,
+   "cr_text": "“The 2024 UX is more reliable than other cars from the same model year.”",
+   "cr_url": "https://www.consumerreports.org/cars/lexus/ux/2024/reliability/",
+   "pr": {
+    "ne": {
+     "n": 1,
+     "med": 35998,
+     "mi": 23300
+    },
+    "nat": {
+     "n": 8,
+     "med": 36249,
+     "mi": 29726
+    },
+    "date": "Nov 7, 2026"
+   }
+  },
+  {
+   "id": "grandhighlanderh",
+   "year": 2024,
+   "iihs": "None",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/toyota/grand-highlander-4-door-suv/2024",
+   "iihs_note": "No award listed. Updated rear-passenger frontal test not shown for 2024 (the 2025 is rated Good). Updated side Good, small overlap Acceptable.",
+   "nhtsa": "Not rated",
+   "overlap": "Not tested",
+   "cr": 4,
+   "cr_text": "“The 2024 Grand Highlander Hybrid is more reliable than other cars from the same model year.”",
+   "cr_url": "https://www.consumerreports.org/cars/toyota/grand-highlander-hybrid/2024/reliability/",
+   "pr": {
+    "ne": {
+     "n": 0,
+     "med": null,
+     "mi": null
+    },
+    "nat": {
+     "n": 6,
+     "med": 48082,
+     "mi": 36441
+    },
+    "date": "Nov 7, 2026"
+   }
+  },
+  {
+   "id": "sorentoh",
+   "year": 2022,
+   "iihs": "TSP",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/kia/sorento-4-door-suv/2022",
+   "iihs_note": "Award needs SX/SX-Prestige headlights (Good); other trims, including the hybrid EX, are rated Poor. Updated rear-passenger test not listed.",
+   "nhtsa": "4",
+   "overlap": "Not tested",
+   "cr": 4,
+   "cr_text": "“The 2022 Sorento Hybrid is more reliable than other cars from the same model year.”",
+   "cr_url": "https://www.consumerreports.org/cars/kia/sorento-hybrid/2022/reliability/",
+   "pr": {
+    "ne": {
+     "n": 0,
+     "med": null,
+     "mi": null
+    },
+    "nat": {
+     "n": 1,
+     "med": 27983,
+     "mi": 44969
+    },
+    "date": "Nov 7, 2026"
+   }
+  },
+  {
+   "id": "outlanderphev",
+   "year": 2023,
+   "iihs": "TSP+",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/mitsubishi/outlander-4-door-suv/2023",
+   "iihs_note": "Original moderate overlap Good; updated rear-passenger and side tests not shown. Headlights Good on all trims.",
+   "nhtsa": "4",
+   "overlap": "Not tested",
+   "cr": 4,
+   "cr_text": "“The 2023 Outlander Plug-in Hybrid is more reliable than other cars from the same model year.”",
+   "cr_url": "https://www.consumerreports.org/cars/mitsubishi/outlander-plug-in-hybrid/2023/reliability/",
+   "pr": {
+    "ne": {
+     "n": 5,
+     "med": 27995,
+     "mi": 25697
+    },
+    "nat": {
+     "n": 27,
+     "med": 27789,
+     "mi": 27758
+    },
+    "date": "Nov 7, 2026"
+   }
+  },
+  {
+   "id": "x5phev",
+   "year": 2023,
+   "iihs": "TSP",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/bmw/x5-4-door-suv/2023",
+   "iihs_note": "Award applies to trims with the Executive package; not confirmed for the 45e. Updated rear-passenger test not provided.",
+   "nhtsa": "4",
+   "overlap": "Not tested",
+   "cr": 4,
+   "cr_text": "“The 2023 X5 Plug-in Hybrid is more reliable than other cars from the same model year.”",
+   "cr_url": "https://www.consumerreports.org/cars/bmw/x5-plug-in-hybrid/2023/reliability/",
+   "pr": {
+    "ne": {
+     "n": 1,
+     "med": 37885,
+     "mi": 47552
+    },
+    "nat": {
+     "n": 73,
+     "med": 44896,
+     "mi": 37092
+    },
+    "date": "Nov 7, 2026"
+   }
+  },
+  {
+   "id": "crosstrekh",
+   "year": 2026,
+   "iihs": "TSP+",
+   "iihs_url": "https://www.iihs.org/ratings/vehicle/subaru/crosstrek-hybrid-4-door-wagon/2026",
+   "iihs_note": "Hybrid-specific ratings: updated moderate overlap, side and small overlap all Good; headlights Good.",
+   "nhtsa": "5",
+   "overlap": "Good",
+   "cr": 4,
+   "cr_text": "“We expect the 2026 Crosstrek Hybrid to be more reliable than other new cars.”",
+   "cr_url": "https://www.consumerreports.org/cars/subaru/crosstrek-hybrid/2026/reliability/",
+   "pr": {
+    "ne": {
+     "n": 5,
+     "med": 35777,
+     "mi": 5990
+    },
+    "nat": {
+     "n": 63,
+     "med": 34869,
+     "mi": 3000
+    },
+    "date": "Nov 7, 2026"
+   }
+  }
+ ],
+ "asof": "2026-11-05",
+ "shortlist": [
+  {
+   "key": "xc60t8_2023",
+   "role": "Best all-around",
+   "why": "Ties the Crown Signia for the top luxury score (8.4). It has a Good rear-seat crash test, and it's a plug-in with about 35 electric miles. New England Ultimates have a median around $41.8k.",
+   "watch": "Climate controls are in the touchscreen. Cargo space is the smallest of the three. Consumer Reports rates the XC60 Plug-in Hybrid less reliable than average (2/5), the lowest on the chart. It takes premium gas. Confirm the Climate Package on the sticker."
+  },
+  {
+   "key": "crownsignia_2025",
+   "role": "Most luxurious feel",
+   "why": "Ties the XC60 for top luxury, with heated rear seats and a heated wheel standard on Limited. Reliability is 4/5, and it's a wagon-like SUV with good cargo space.",
+   "watch": "Right at budget (national median about $45.8k). It hasn't had the rear-seat test, but the near-identical 2026 scored Marginal, which matters with a car seat."
+  },
+  {
+   "key": "sportageh_2026",
+   "role": "Best value and car-seat fit",
+   "why": "About $8k cheaper than the others. It's the roomiest of the three, with straight-A car-seat grades, about-average reliability (3/5), and a 2026 IIHS Top Safety Pick+ with a Good rear-seat test.",
+   "watch": "Synthetic-leather seats and plainer materials. Confirm a build date after May 2025. A new 2027 with the full warranty costs only about $2–3k more."
+  }
+ ],
+ "gas": {
+  "regular": 4.14,
+  "premium": 5.21,
+  "date": "2026-11-05",
+  "src": "https://gasprices.aaa.com/?state=NH"
+ }
+}

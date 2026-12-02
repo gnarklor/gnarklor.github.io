@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>The Shape of Wealth</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#06080C;font-family:'DM Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;color:#C8D8C0;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+
+#header{padding:12px 14px 8px;background:#06080C}
+#header h1{font-family:'Instrument Serif',serif;font-size:22px;font-weight:400;letter-spacing:0.03em}
+#header .sub{color:#3A5040;font-size:8px;letter-spacing:0.12em;text-transform:uppercase;margin-top:3px}
+#header .byline{color:#4a7a50;font-size:8px;letter-spacing:0.1em;text-transform:uppercase;margin-top:5px}
+
+#tabs{display:flex;gap:4px;overflow-x:auto;padding:8px 10px;background:#090D0A;border-bottom:1px solid #182018;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:7px 12px;font-size:9px;letter-spacing:0.06em;text-transform:uppercase;color:#3a5a40;border:1px solid transparent;border-radius:5px;cursor:pointer;white-space:nowrap;transition:all .2s;background:none}
+.tab.active{color:#C8D8C0;background:rgba(30,60,35,0.5);border-color:#2a4a30}
+
+#chart-area{padding:14px 14px 10px}
+#chart-title{font-family:'Instrument Serif',serif;font-size:18px;margin-bottom:2px}
+#chart-subtitle{color:#3a5a40;font-size:8px;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px}
+#chart-source{color:#4a7a50;font-size:9px;letter-spacing:0.06em;margin-bottom:14px;line-height:1.6}
+#chart-source a{color:#6a9a6a;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px}
+#chart-source a:active{color:#a0c0a0}
+
+#bars-wrap{position:relative;padding-left:44px;height:320px}
+#y-axis{position:absolute;left:0;top:0;bottom:30px;width:44px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;padding-right:4px}
+.y-tick{font-size:8px;color:#3a5a40;white-space:nowrap}
+#total-marker{position:absolute;top:0;left:44px;right:0;display:flex;align-items:center;gap:4px}
+#total-marker .tm-line{flex:1;height:1px;background:repeating-linear-gradient(to right,#2a4a30 0,#2a4a30 4px,transparent 4px,transparent 8px)}
+#total-marker .tm-label{font-size:8px;color:#4a7a50;white-space:nowrap}
+
+#bars-inner{display:flex;align-items:flex-end;justify-content:center;gap:16px;height:290px;padding-top:10px}
+.bar-col{display:flex;flex-direction:column;align-items:center;flex:1;max-width:46%;cursor:pointer;transition:opacity .3s}
+.bar-col.dimmed{opacity:0.12}
+.bar-stack{width:100%;display:flex;flex-direction:column-reverse;border-radius:4px 4px 0 0;overflow:hidden;position:relative}
+.bar-seg{width:100%;position:relative;transition:all .3s}
+.bar-seg.highlighted{filter:brightness(1.3);box-shadow:0 0 16px var(--seg-glow)}
+.seg-divider{position:absolute;top:0;left:0;right:0;height:1.5px;background:rgba(255,255,255,0.35);z-index:1}
+.bar-label{margin-top:10px;text-align:center}
+.bar-label .bl-amount{font-family:'Instrument Serif',serif;font-size:20px;font-weight:400;line-height:1.1}
+.bar-label .bl-name{font-size:9px;color:#6a9a6a;text-transform:uppercase;letter-spacing:0.06em;margin-top:3px}
+.bar-label .bl-people{font-size:8px;color:#3a5a3a;margin-top:1px}
+
+/* Rate bars: side-by-side sub-bars instead of stacked */
+.rate-bar-group{width:100%;display:flex;gap:4px;align-items:flex-end}
+.rate-sub-bar{flex:1;border-radius:3px 3px 0 0;position:relative;transition:all .3s;min-width:0}
+.rate-sub-bar.highlighted{filter:brightness(1.3);box-shadow:0 0 16px var(--seg-glow)}
+.rate-sub-label{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:8px;white-space:nowrap;font-family:'Instrument Serif',serif}
+
+#tap-hint{text-align:center;color:#1e3020;font-size:8px;letter-spacing:0.1em;text-transform:uppercase;padding:10px 0 6px}
+
+/* ===== Sources & Methodology ===== */
+#sources{margin:10px 14px 24px;border:1px solid #182018;border-radius:8px;background:#080C09;overflow:hidden}
+#sources-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:none;border:none;cursor:pointer;font-family:inherit}
+#sources-toggle .st-label{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#5a8a60}
+#sources-toggle .st-arrow{color:#3a5a40;font-size:10px;transition:transform .25s}
+#sources.open #sources-toggle .st-arrow{transform:rotate(90deg)}
+#sources-body{display:none;padding:0 14px 16px}
+#sources.open #sources-body{display:block}
+#sources-body h4{font-size:9px;color:#5a8a60;text-transform:uppercase;letter-spacing:0.1em;margin:12px 0 6px;font-weight:500}
+#sources-body p{font-size:10px;color:#7a9a7a;line-height:1.6;margin-bottom:6px}
+/* APA reference list: hanging indent */
+.ref-entry{font-size:10px;color:#a0c0a0;line-height:1.6;padding:6px 0 6px 20px;text-indent:-20px;border-top:1px solid #10180F}
+.ref-entry:first-of-type{border-top:none}
+.ref-entry em{font-style:italic;color:#b0d0b0}
+.ref-entry a{color:#6a9a6a;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px;word-break:break-all}
+.ref-entry a:active{color:#a0c0a0}
+#data-stamp{text-align:center;font-size:8px;color:#2a4a30;letter-spacing:0.1em;text-transform:uppercase;padding-bottom:20px}
+
+#overlay{position:fixed;inset:0;z-index:100;display:none;flex-direction:column}
+#overlay.open{display:flex}
+#overlay-bg{position:absolute;inset:0;background:rgba(4,6,4,0.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#overlay-panel{position:relative;margin-top:auto;background:#0A0E0C;border-top:1px solid #2a4a30;border-radius:12px 12px 0 0;max-height:75vh;overflow-y:auto;-webkit-overflow-scrolling:touch;animation:slideUp .25s ease-out;padding-bottom:env(safe-area-inset-bottom,12px)}
+#overlay-panel::before{content:'';position:absolute;top:8px;left:50%;transform:translateX(-50%);width:36px;height:4px;border-radius:2px;background:#1e3020}
+
+.ov-nav{display:flex;align-items:center;padding:20px 14px 10px;gap:8px;position:sticky;top:0;background:#0A0E0C;z-index:2}
+.ov-nav .nav-btn{width:36px;height:36px;border-radius:6px;background:rgba(30,50,35,0.5);border:1px solid #2a4a30;color:#5a8a60;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit}
+.ov-nav .nav-btn:active{background:rgba(40,80,45,0.6)}
+.ov-nav .nav-center{flex:1;text-align:center}
+.ov-nav .nav-title{font-size:15px;font-family:'Instrument Serif',serif}
+.ov-nav .nav-sub{font-size:7px;color:#3a5a40;text-transform:uppercase;letter-spacing:0.1em;margin-top:2px}
+
+.ov-body{padding:0 14px 20px}
+.ov-stats{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.ov-stat .os-val{font-size:22px;font-family:'Instrument Serif',serif;font-weight:300}
+.ov-stat .os-lab{font-size:7px;color:#3a5a40;text-transform:uppercase;letter-spacing:0.1em;margin-top:1px}
+.ov-section{border-top:1px solid #15281A;padding-top:10px;margin-top:10px}
+.ov-section h4{font-size:9px;color:#5a8a60;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;font-weight:500}
+.ov-section p{font-size:11px;color:#7a9a7a;line-height:1.55;margin-bottom:5px}
+.ov-section p a{color:#6a9a6a;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px}
+.ov-section .ov-threshold{font-family:'Instrument Serif',serif;font-size:14px;color:#a0c0a0;margin-bottom:4px}
+.ov-section.ov-parent p{font-size:10px;color:#5a7a5a}
+.ov-seg-row{display:flex;align-items:center;gap:8px;padding:6px 0}
+.ov-seg-row.active{background:rgba(30,60,35,0.2);margin:0 -14px;padding:6px 14px;border-radius:4px}
+.ov-seg-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+.ov-seg-name{font-size:10px;color:#8aaa8a;flex:1}
+.ov-seg-val{font-size:11px;color:#a0c0a0;font-family:'Instrument Serif',serif;text-align:right}
+.ov-seg-note{font-size:9px;color:#4a7a4a;padding:0 0 4px 16px;line-height:1.4}
+
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+</style>
+</head>
+<body>
+
+<div id="header">
+  <h1>The Shape of Wealth</h1>
+  <div class="sub">U.S. Wealth &amp; Income Distribution &middot; Federal Reserve 2024&ndash;2025</div>
+</div>
+<div id="tabs"></div>
+<div id="chart-area">
+  <div id="chart-title"></div>
+  <div id="chart-subtitle"></div>
+  <div id="chart-source"></div>
+  <div id="bars-wrap">
+    <div id="y-axis"></div>
+    <div id="total-marker"><div class="tm-line"></div><div class="tm-label" id="tm-label"></div></div>
+    <div id="bars-inner"></div>
+  </div>
+  <div id="tap-hint">Tap a bar for details &middot; Use arrows to browse groups</div>
+</div>
+
+<div id="sources">
+  <button id="sources-toggle">
+    <span class="st-label">Methodology &amp; References</span>
+    <span class="st-arrow">&#9654;</span>
+  </button>
+  <div id="sources-body">
+    <h4>Methodology</h4>
+    <p>Wealth figures are drawn primarily from the Federal Reserve&rsquo;s Distributional Financial Accounts (DFA), which allocate total U.S. household net worth across percentile groups quarterly. &ldquo;Net worth&rdquo; means total assets (real estate, equities, pensions, businesses, deposits) minus total liabilities (mortgages, consumer credit, other debt). Income figures come from the Census Bureau&rsquo;s Current Population Survey and reflect pre-tax money income. Percentile-group thresholds, counts, and averages are approximate and rounded.</p>
+    <p>Person counts are derived by applying each group&rsquo;s percentile share to the total U.S. resident population (~342 million, 2025 Census estimate). The underlying DFA percentiles are defined over households (~132 million), so person counts assume broadly similar household sizes across groups and should be read as approximations. Per-household averages remain household-denominated because that is the unit of the source data.</p>
+    <p>Effective tax rate estimates blend two distinct measures: conventional rates on reported income (IRS; ITEP, 2024) and &ldquo;true&rdquo; rates that count unrealized investment gains as income (Leiserson &amp; Yagan, 2021; Eisinger et al., 2021). These broader measures are analytical estimates, not official tax statistics, and are labeled as such where they appear.</p>
+    <h4>References (APA 7th ed.)</h4>
+    <div id="src-list"></div>
+  </div>
+</div>
+<div id="data-stamp">Data vintage: Q2&ndash;Q3 2025 &middot; Compiled July 2026</div>
+
+<div id="overlay">
+  <div id="overlay-bg"></div>
+  <div id="overlay-panel"></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+function fmtT(v){return "$"+(Math.round(v*100)/100).toFixed(2)+"T"}
+function fmtP(v){return(Math.round(v*10)/10).toFixed(1)+"%"}
+
+/* Alphabetized per APA 7. `short` is the in-text/chart citation label. */
+var SOURCES=[
+{short:"Federal Reserve, 2025a",
+apa:"Board of Governors of the Federal Reserve System. (2025a). <em>Distributional financial accounts: Distribution of household wealth in the U.S. since 1989</em> [Data set].",
+url:"https://www.federalreserve.gov/releases/z1/dataviz/dfa/distribute/table/"},
+{short:"Federal Reserve, 2025b",
+apa:"Board of Governors of the Federal Reserve System. (2025b). <em>Z.1 financial accounts of the United States</em> [Data set].",
+url:"https://www.federalreserve.gov/releases/z1/"},
+{short:"Eisinger et al., 2021",
+apa:"Eisinger, J., Ernsthausen, J., &amp; Kiel, P. (2021, June 8). The secret IRS files: Trove of never-before-seen records reveal how the wealthiest avoid income tax. <em>ProPublica</em>.",
+url:"https://www.propublica.org/article/the-secret-irs-files-trove-of-never-before-seen-records-reveal-how-the-wealthiest-avoid-income-tax"},
+{short:"ITEP, 2024",
+apa:"Institute on Taxation and Economic Policy. (2024). <em>Who pays? A distributional analysis of the tax systems in all 50 states</em> (7th ed.).",
+url:"https://itep.org/whopays-7th-edition/"},
+{short:"IRS, n.d.",
+apa:"Internal Revenue Service. (n.d.). <em>SOI tax stats</em>.",
+url:"https://www.irs.gov/statistics"},
+{short:"Leiserson &amp; Yagan, 2021",
+apa:"Leiserson, G., &amp; Yagan, D. (2021, September 23). <em>What is the average federal individual income tax rate on the wealthiest Americans?</em> The White House.",
+url:"https://bidenwhitehouse.archives.gov/cea/written-materials/2021/09/23/what-is-the-average-federal-individual-income-tax-rate-on-the-wealthiest-americans/"},
+{short:"U.S. Census Bureau, 2025",
+apa:"U.S. Census Bureau. (2025). <em>Income in the United States: 2024</em> (Current Population Survey, Annual Social and Economic Supplement).",
+url:"https://www.census.gov/topics/income-poverty/income.html"}
+];
+
+/* Person counts = percentile share × ~342M U.S. residents (2025 est.).
+   Household counts (in parentheses where shown) = share × ~132M households.
+   Per-household averages stay household-denominated (unit of the source data). */
+var GRAPHS=[
+{id:"networth",tab:"Net Worth",title:"Total Net Worth",subtitle:"All assets minus all debts",total:172.80,unit:"T",refs:[0],
+bars:[
+{label:"Top 10%",pop:10,pct:69.1,amount:119.40,people:"~34M people",color:"#F0C030",
+context:{title:"The Top 10% overall",threshold:"Net worth above ~$1.80M",desc:"About 34M people (13M households). Senior professionals, executives, business owners, long-tenured homeowners. Average HH net worth: $8.10M."},
+segments:[
+{label:"90th\u201399th %ile",short:"Next 9%",pop:9,amount:64.60,pct:37.4,color:"#B89020",
+ctx:{title:"Who is in the 90th\u201399th percentile?",threshold:"Net worth ~$1.80M\u2013$13.70M",desc:"Roughly 31M people (11.9M households): doctors, lawyers, senior engineers, small-business owners, and long-tenured homeowners in expensive markets. Average HH net worth ~$5.5M. The \u201ceveryday affluent\u201d\u2014wealthy on paper, but most of it in homes and retirement accounts."},
+note:"Holds $64.60T \u00b7 37.4% of all net worth \u00b7 largest single share of any group"},
+{label:"99th\u201399.9th %ile",short:"Next 0.9%",pop:0.9,amount:29.90,pct:17.3,color:"#D4A828",
+ctx:{title:"Who is in the 99th\u201399.9th percentile?",threshold:"Net worth ~$13.70M\u2013$62.00M",desc:"About 3.1M people (1.2M households): C-suite executives, fund managers, successful founders, owners of mid-size companies. Average HH net worth ~$25M. Wealth here shifts from salary-built to asset-built."},
+note:"Holds $29.90T \u00b7 17.3% of all net worth"},
+{label:"Top 0.1%",short:"Top 0.1%",pop:0.1,amount:24.90,pct:14.4,color:"#F0C030",
+ctx:{title:"Who is in the Top 0.1%?",threshold:"Net worth above ~$62.00M",desc:"Roughly 342,000 people (133,000 households): founders of major companies, heirs to large fortunes, top financiers. Their $24.90T is nearly six times what the entire bottom 50% (171M people) holds."},
+note:"Holds $24.90T \u00b7 14.4% of all net worth \u00b7 avg HH net worth ~$187M"}]},
+{label:"Bottom 90%",pop:90,pct:30.9,amount:53.40,people:"~308M people",color:"#9068D0",
+context:{title:"The Bottom 90% overall",threshold:"Net worth below ~$1.80M",desc:"About 308M people (119M households). Teachers, nurses, retail workers, tradespeople, retirees. Median HH NW ~$192K."},
+segments:[
+{label:"Bottom 50%",short:"Bottom 50%",pop:50,amount:4.30,pct:2.5,color:"#5840A0",
+ctx:{title:"Who is in the Bottom 50%?",threshold:"Net worth below ~$192K",desc:"About 171M people (66M households): renters, younger workers, service and gig workers, families carrying student and consumer debt. Median HH net worth ~$60K; roughly 13M households have negative net worth\u2014they owe more than they own."},
+note:"Holds $4.30T \u00b7 2.5% of all net worth \u00b7 half the country, one-fortieth of the wealth"},
+{label:"50th\u201390th %ile",short:"50th\u201390th",pop:40,amount:49.10,pct:28.4,color:"#9068D0",
+ctx:{title:"Who is in the 50th\u201390th percentile?",threshold:"Net worth ~$192K\u2013$1.80M",desc:"About 137M people (53M households): the homeowner middle class\u2014teachers, nurses, tradespeople, mid-career professionals. Wealth is mostly home equity plus a 401(k). Average HH net worth ~$930K, though the median is far lower."},
+note:"Holds $49.10T \u00b7 28.4% of all net worth"}]}
+]},
+{id:"financial",tab:"Financial Assets",title:"Financial Assets",subtitle:"Equities, mutual funds, bonds, deposits",total:98.00,unit:"T",refs:[0],
+bars:[
+{label:"Top 10%",pop:10,pct:85.0,amount:83.30,people:"~34M people",color:"#F0C030",
+context:{title:"The Top 10% overall",threshold:"Owns 85.0% of all financial assets",desc:"About 34M people. The top 1% alone holds ~50% of all equities. Most wealth growth here is stock appreciation\u2014untaxed until sold."},
+segments:[
+{label:"90th\u201399th %ile",short:"Next 9%",pop:9,amount:33.30,pct:34.0,color:"#B89020",
+ctx:{title:"Financial assets: 90th\u201399th percentile",threshold:"$33.30T \u00b7 34.0% of all financial assets",desc:"About 31M people. Diversified brokerage portfolios and large 401(k)/IRA balances built over long professional careers. This group still holds mostly index funds and managed accounts rather than concentrated positions."},
+note:"~31M people \u00b7 largest holder of retirement-account wealth"},
+{label:"99th\u201399.9th %ile",short:"Next 0.9%",pop:0.9,amount:25.00,pct:25.5,color:"#D4A828",
+ctx:{title:"Financial assets: 99th\u201399.9th percentile",threshold:"$25.00T \u00b7 25.5% of all financial assets",desc:"Concentrated equity positions, private investments, and hedge fund stakes. About 3.1M people (1.2M households) hold a quarter of the nation\u2019s financial assets."},
+note:"~3.1M people \u00b7 avg ~$21M in financial assets per household"},
+{label:"Top 0.1%",short:"Top 0.1%",pop:0.1,amount:25.00,pct:25.5,color:"#F0C030",
+ctx:{title:"Financial assets: Top 0.1%",threshold:"$25.00T \u00b7 25.5% of all financial assets",desc:"About 342K people (133K households)\u2014concentrated founder stock, private equity, and fund interests. This sliver of the population holds as much financial wealth as the 99th\u201399.9th percentile combined, and over 12x the entire bottom 50%\u2019s total."},
+note:"~342K people \u00b7 avg ~$188M in financial assets per household"}]},
+{label:"Bottom 90%",pop:90,pct:15.0,amount:14.70,people:"~308M people",color:"#9068D0",
+context:{title:"The Bottom 90% overall",threshold:"Owns 15.0% of financial assets",desc:"About 308M people. Bottom 50% holds ~1% of stocks. Most financial wealth here is modest savings and employer-matched 401(k)s."},
+segments:[
+{label:"Bottom 50%",short:"Bottom 50%",pop:50,amount:2.00,pct:2.0,color:"#5840A0",
+ctx:{title:"Financial assets: Bottom 50%",threshold:"$2.00T \u00b7 2.0% of all financial assets",desc:"About 171M people. Mostly checking and savings accounts, small emergency funds. This half of the country owns roughly 1% of all corporate equities\u2014stock market booms largely pass it by."},
+note:"~171M people \u00b7 avg ~$30K in financial assets per household"},
+{label:"50th\u201390th %ile",short:"50th\u201390th",pop:40,amount:12.70,pct:13.0,color:"#9068D0",
+ctx:{title:"Financial assets: 50th\u201390th percentile",threshold:"$12.70T \u00b7 13.0% of all financial assets",desc:"About 137M people. Employer retirement accounts, some stock and bond funds, cash savings. Market exposure exists but is modest\u2014most of this group\u2019s wealth sits in home equity instead."},
+note:"~137M people \u00b7 avg ~$240K in financial assets per household"}]}
+]},
+{id:"realestate",tab:"Real Estate",title:"Real Estate",subtitle:"Gross property value (before mortgages)",total:49.30,unit:"T",refs:[1,0],
+bars:[
+{label:"Top 10%",pop:10,pct:45.0,amount:22.20,people:"~34M people",color:"#F0C030",
+context:{title:"The Top 10% overall",threshold:"Owns 45.0% of real estate value",desc:"About 34M people. Top 1% overall holds $8.20T in property with only $0.41T in mortgage debt."},
+segments:[
+{label:"90th\u201399th %ile",short:"Next 9%",pop:9,amount:14.00,pct:28.4,color:"#B89020",
+ctx:{title:"Real estate: 90th\u201399th percentile",threshold:"$14.00T \u00b7 28.4% of all real estate",desc:"About 31M people. Primary homes in expensive metros plus vacation properties and rentals. Mortgages exist here but are small relative to property values."},
+note:"~31M people \u00b7 avg ~$1.2M in property per household"},
+{label:"99th\u201399.9th %ile",short:"Next 0.9%",pop:0.9,amount:5.20,pct:10.5,color:"#D4A828",
+ctx:{title:"Real estate: 99th\u201399.9th percentile",threshold:"$5.20T \u00b7 10.5% of all real estate",desc:"About 3.1M people. Multiple properties with minimal mortgage debt\u2014second and third homes, investment properties. Property is a store of wealth here, not a monthly struggle."},
+note:"~3.1M people \u00b7 avg ~$4.3M in property per household"},
+{label:"Top 0.1%",short:"Top 0.1%",pop:0.1,amount:3.00,pct:6.1,color:"#F0C030",
+ctx:{title:"Real estate: Top 0.1%",threshold:"$3.00T \u00b7 6.1% of all real estate",desc:"About 342K people. Estates, commercial real estate, and land holdings. Notably, this is the top 0.1%\u2019s smallest asset category\u2014their wealth lives in financial assets, not houses."},
+note:"~342K people \u00b7 avg ~$23M in property per household"}]},
+{label:"Bottom 90%",pop:90,pct:55.0,amount:27.10,people:"~308M people",color:"#9068D0",
+context:{title:"The Bottom 90% overall",threshold:"Owns 55.0% of real estate value",desc:"About 308M people. The one major asset class where the bottom 90% holds the majority\u2014but the debt against it is theirs too."},
+segments:[
+{label:"Bottom 50%",short:"Bottom 50%",pop:50,amount:4.90,pct:9.9,color:"#5840A0",
+ctx:{title:"Real estate: Bottom 50%",threshold:"$4.90T gross \u00b7 9.9% of all real estate",desc:"About 171M people. Against that $4.90T in property sits $3.10T in mortgage debt\u2014leaving only $1.80T in actual equity. And roughly 44M renter households in this group own no property at all."},
+note:"Gross value overstates this group\u2019s wealth: 63% of it is mortgaged"},
+{label:"50th\u201390th %ile",short:"50th\u201390th",pop:40,amount:22.20,pct:45.1,color:"#9068D0",
+ctx:{title:"Real estate: 50th\u201390th percentile",threshold:"$22.20T \u00b7 45.1% of all real estate",desc:"About 137M people. Primary homes with moderate equity\u2014this is the middle class\u2019s dominant asset and the reason real estate looks like \u201cthe great equalizer.\u201d Home equity plus a retirement account is the standard middle-class balance sheet."},
+note:"~137M people \u00b7 the single largest block of American property wealth"}]}
+]},
+{id:"income",tab:"Income",title:"Annual Household Income",subtitle:"Total pre-tax money income (2024)",total:11.30,unit:"T",refs:[6],
+bars:[
+{label:"Top 10%",pop:10,pct:48.0,amount:5.40,people:"~34M people",color:"#F0C030",
+context:{title:"The Top 10% overall",threshold:"Household income above ~$210K/yr",desc:"About 34M people. Earns 48.0% of all income. Income inequality is less extreme than wealth inequality\u2014wages get taxed annually, investment gains often don\u2019t."},
+segments:[
+{label:"90th\u201399th %ile",short:"Next 9%",pop:9,amount:3.40,pct:30.0,color:"#B89020",
+ctx:{title:"Income: 90th\u201399th percentile",threshold:"Household income ~$210K\u2013$660K/yr",desc:"About 31M people. Dual-income professional couples, senior managers, physicians, established attorneys. Income is overwhelmingly W-2 wages\u2014high-earning, but taxed at full rates as it arrives."},
+note:"Earns $3.40T \u00b7 30.0% of all household income"},
+{label:"99th\u201399.9th %ile",short:"Next 0.9%",pop:0.9,amount:1.50,pct:13.3,color:"#D4A828",
+ctx:{title:"Income: 99th\u201399.9th percentile",threshold:"Household income ~$660K\u2013$3.30M/yr",desc:"About 3.1M people. Executives, partners, specialists, and business owners in households averaging $750K\u2013$3.30M. The income mix begins tilting from salary toward capital gains and business income."},
+note:"Earns $1.50T \u00b7 13.3% of all household income"},
+{label:"Top 0.1%",short:"Top 0.1%",pop:0.1,amount:0.50,pct:4.7,color:"#F0C030",
+ctx:{title:"Income: Top 0.1%",threshold:"Household income above ~$3.30M/yr",desc:"About 342K people. Mostly capital gains and business income rather than wages. Note the contrast: this group takes 4.7% of annual income but holds 14.4% of all wealth\u2014because most of their wealth growth never shows up as taxable income."},
+note:"Earns $0.50T \u00b7 4.7% of all household income"}]},
+{label:"Bottom 90%",pop:90,pct:52.0,amount:5.90,people:"~308M people",color:"#9068D0",
+context:{title:"The Bottom 90% overall",threshold:"Household income below ~$210K/yr",desc:"About 308M people. Earns 52.0% of all income. Median HH income: $83,730."},
+segments:[
+{label:"Bottom 50%",short:"Bottom 50%",pop:50,amount:1.80,pct:16.0,color:"#5840A0",
+ctx:{title:"Income: Bottom 50%",threshold:"Household income below ~$55K/yr",desc:"About 171M people. Retail, service, and gig workers, part-time and hourly employees, many retirees on fixed incomes. The bottom 20% of households averages just $18,460/yr. Half the country shares 16% of the income."},
+note:"Earns $1.80T \u00b7 16.0% of all household income"},
+{label:"50th\u201390th %ile",short:"50th\u201390th",pop:40,amount:4.10,pct:36.0,color:"#9068D0",
+ctx:{title:"Income: 50th\u201390th percentile",threshold:"Household income ~$55K\u2013$210K/yr",desc:"About 137M people. Teachers, nurses, tradespeople, mid-career professionals\u2014the broad working and middle class. Median HH income nationally ($83,730) sits inside this band."},
+note:"Earns $4.10T \u00b7 36.0% of all household income"}]}
+]},
+{id:"nwchange",tab:"NW Change",title:"Annual Wealth Change",subtitle:"Net worth gained in 2024 \u00b7 Taxed vs untaxed",total:11.60,unit:"T",refs:[0],
+bars:[
+{label:"Top 10%",pop:10,pct:78.0,amount:9.00,people:"~34M people",color:"#F0C030",
+context:{title:"The Top 10% overall",threshold:"$9.00T gained in one year by ~34M people",desc:"Captured 78.0% of all 2024 wealth gains\u2014mostly unrealized stock appreciation, the vast majority untaxed."},
+segments:[
+{label:"Next 9% (mixed tax)",short:"Next 9%",pop:9,amount:2.80,pct:24.0,color:"#B89020",
+ctx:{title:"2024 gains: 90th\u201399th percentile",threshold:"Gained $2.80T \u00b7 24.0% of all wealth gains",desc:"About 31M people. A mix of home appreciation, 401(k) growth, and some realized investment gains. Partially taxed\u2014retirement gains are deferred, home gains largely exempt, wages fully taxed."},
+note:"Avg gain ~$235K per household in 2024"},
+{label:"Next 0.9% (mostly untaxed)",short:"Next 0.9%",pop:0.9,amount:3.10,pct:27.0,color:"#D4A828",
+ctx:{title:"2024 gains: 99th\u201399.9th percentile",threshold:"Gained $3.10T \u00b7 27.0% of all wealth gains",desc:"About 3.1M people. Dominated by unrealized stock gains\u2014wealth that grows on paper without triggering a tax bill. Effective tax rate on these gains: near 0% until (unless) sold."},
+note:"Avg gain ~$2.6M per household in 2024"},
+{label:"Top 0.1% (almost all untaxed)",short:"Top 0.1%",pop:0.1,amount:3.10,pct:27.0,color:"#F0C030",
+ctx:{title:"2024 gains: Top 0.1%",threshold:"Gained $3.10T \u00b7 27.0% of all wealth gains",desc:"About 342K people gained as much in 2024 as the 3.1M people just below them\u2014and ten times the entire bottom 50%. Nearly all unrealized, with ~$0 owed: the \u201cbuy, borrow, die\u201d strategy borrows against appreciating assets instead of selling them."},
+note:"Avg gain ~$23M per household in 2024"}]},
+{label:"Bottom 90%",pop:90,pct:22.0,amount:2.60,people:"~308M people",color:"#9068D0",
+context:{title:"The Bottom 90% overall",threshold:"$2.60T gained by ~308M people",desc:"Gains come from home appreciation and wage savings\u2014taxed at higher effective rates than investment gains."},
+segments:[
+{label:"Bottom 50%",short:"Bottom 50%",pop:50,amount:0.30,pct:2.6,color:"#5840A0",
+ctx:{title:"2024 gains: Bottom 50%",threshold:"Gained $0.30T \u00b7 2.6% of all wealth gains",desc:"About 171M people. Modest home equity gains for those who own; many households lost ground to consumer debt and rising costs. Avg gain ~$4.5K per household\u2014about 1/5000th of the top 0.1% household average."},
+note:"~171M people shared 2.6% of the year\u2019s wealth growth"},
+{label:"50th\u201390th",short:"50th\u201390th",pop:40,amount:2.30,pct:20.0,color:"#9068D0",
+ctx:{title:"2024 gains: 50th\u201390th percentile",threshold:"Gained $2.30T \u00b7 20.0% of all wealth gains",desc:"About 137M people. Home appreciation plus retirement account growth. Solid on paper, but largely illiquid\u2014you can\u2019t easily spend home equity, and 401(k) gains are locked until retirement."},
+note:"Avg gain ~$43K per household in 2024"}]}
+]},
+{id:"taxrate",tab:"Eff. Tax Rate",title:"Effective Tax Rate",subtitle:"Taxes paid as % of total economic gains",total:null,unit:"%",refs:[5,2,3,4],isRate:true,
+bars:[
+{label:"Top 10%",pop:10,pct:null,amount:null,people:"~34M people",color:"#F0C030",
+context:{title:"The Top 10% overall",threshold:"The richer you get, the lower your true rate",desc:"About 34M people. Pays ~25% on reported income. But when unrealized gains are counted, the very richest pay far less than the middle class. These \u201ctrue rate\u201d figures are analytical estimates, not official IRS statistics."},
+segments:[
+{label:"90th\u201399th %ile",short:"Next 9%",pop:9,rateVal:24.0,color:"#B89020",
+ctx:{title:"Tax rate: 90th\u201399th percentile",threshold:"~24.0% effective rate",desc:"About 31M people. Income here is mostly W-2 wages taxed at full progressive rates, plus payroll taxes. High earners by salary pay close to the sticker price of the tax code\u2014they have the least room to defer or restructure."},
+note:"The highest-taxed group relative to how its income arrives"},
+{label:"99th\u201399.9th %ile",short:"Next 0.9%",pop:0.9,rateVal:15.0,color:"#D4A828",
+ctx:{title:"Tax rate: 99th\u201399.9th percentile",threshold:"~25.6% on reported income \u00b7 ~15.0% true rate",desc:"About 3.1M people. On paper this group pays 25.6%. But counting unrealized investment gains as income drops the true rate to roughly 15%\u2014the gap between what the tax code sees and what wealth actually does."},
+note:"True-rate estimate per Leiserson & Yagan (2021) methodology"},
+{label:"Top 0.1% / Billionaires",short:"Top 0.1%",pop:0.1,rateVal:8.2,color:"#F0C030",
+ctx:{title:"Tax rate: Top 0.1% and billionaires",threshold:"~8.2% true rate \u00b7 top 25 billionaires: ~3.4%",desc:"About 342K people at the top of this group. The wealthiest 400 families paid an estimated 8.2% average rate when unrealized gains count as income (Leiserson & Yagan, 2021). ProPublica\u2019s leaked-IRS-file analysis put the 25 richest Americans at 3.4% (Eisinger et al., 2021). Both are analytical estimates\u2014and both sit far below the rate on a nurse\u2019s paycheck."},
+note:"Lower true rate than any other group in this chart"}]},
+{label:"Bottom 90%",pop:90,pct:null,amount:null,people:"~308M people",color:"#9068D0",
+context:{title:"The Bottom 90% overall",threshold:"Nearly all income is wages\u2014taxed automatically",desc:"About 308M people. Income is almost entirely wages, taxed via payroll withholding. This group can\u2019t defer or avoid taxes the way asset-holders can."},
+segments:[
+{label:"Bottom 50%",short:"Bottom 50%",pop:50,rateVal:14.0,color:"#5840A0",
+ctx:{title:"Tax rate: Bottom 50%",threshold:"~14.0% effective rate",desc:"About 171M people. Income tax rates are low here, but payroll taxes (Social Security, Medicare) take a flat bite out of every paycheck from the first dollar\u2014hitting low wages proportionally hard. State and local sales taxes push the total burden higher still (ITEP, 2024)."},
+note:"Pays a higher true rate than the top 0.1% under gains-inclusive measures"},
+{label:"50th\u201390th %ile",short:"50th\u201390th",pop:40,rateVal:22.0,color:"#9068D0",
+ctx:{title:"Tax rate: 50th\u201390th percentile",threshold:"~22.0% effective rate",desc:"About 137M people. The middle class pays income tax, full payroll tax, property tax, and sales tax\u2014with almost no ability to defer. Relative to how fast its wealth actually grows, this group carries the heaviest true burden in the distribution."},
+note:"Highest burden relative to wealth growth of any group"}]}
+]}
+];
+
+function getAllDemos(g){var d=[];for(var b=0;b<g.bars.length;b++){var bar=g.bars[b];d.push({bar:bar,seg:null,barIdx:b,segIdx:-1});for(var s=0;s<bar.segments.length;s++)d.push({bar:bar,seg:bar.segments[s],barIdx:b,segIdx:s})}return d}
+
+var curGraph=0,curDemo=-1;
+
+function sourceLinksHTML(refs){
+var parts=[];
+for(var i=0;i<refs.length;i++){
+  var src=SOURCES[refs[i]];
+  parts.push('<a href="'+src.url+'" target="_blank" rel="noopener">'+src.short+'</a>');
+}
+return (refs.length>1?"Sources: ":"Source: ")+parts.join(" \u00b7 ");
+}
+
+function renderSourceList(){
+var list=document.getElementById("src-list");
+var h="";
+for(var i=0;i<SOURCES.length;i++){
+  var s=SOURCES[i];
+  h+='<div class="ref-entry">'+s.apa+' <a href="'+s.url+'" target="_blank" rel="noopener">'+s.url+'</a></div>';
+}
+list.innerHTML=h;
+}
+
+function render(){
+var g=GRAPHS[curGraph];
+var demos=getAllDemos(g);
+
+var tabsEl=document.getElementById("tabs");
+tabsEl.innerHTML="";
+for(var t=0;t<GRAPHS.length;t++){
+  var tb=document.createElement("button");tb.className="tab"+(t===curGraph?" active":"");
+  tb.textContent=GRAPHS[t].tab;tb.setAttribute("data-i",t);
+  tb.onclick=function(){curGraph=+this.getAttribute("data-i");curDemo=-1;closeOverlay();render()};
+  tabsEl.appendChild(tb);
+}
+setTimeout(function(){var a=tabsEl.querySelector(".tab.active");if(a)a.scrollIntoView({inline:"center",behavior:"smooth"})},50);
+
+document.getElementById("chart-title").textContent=g.title;
+document.getElementById("chart-subtitle").textContent=g.subtitle;
+document.getElementById("chart-source").innerHTML=sourceLinksHTML(g.refs);
+
+var maxVal=0;
+if(g.isRate){maxVal=30}
+else{
+  for(var b=0;b<g.bars.length;b++)maxVal=Math.max(maxVal,g.bars[b].amount);
+  if(g.total&&g.total>maxVal)maxVal=g.total;
+  if(maxVal<=12)maxVal=12;else if(maxVal<=15)maxVal=15;else if(maxVal<=25)maxVal=25;
+  else if(maxVal<=50)maxVal=50;else if(maxVal<=60)maxVal=60;else if(maxVal<=100)maxVal=100;
+  else if(maxVal<=120)maxVal=120;else if(maxVal<=150)maxVal=150;else maxVal=Math.ceil(maxVal/25)*25;
+}
+
+var yAxis=document.getElementById("y-axis");yAxis.innerHTML="";
+var ticks=[];
+if(g.isRate){ticks=[30,25,20,15,10,5,0]}
+else{var step;if(maxVal<=15)step=3;else if(maxVal<=25)step=5;else if(maxVal<=60)step=10;else if(maxVal<=120)step=20;else step=25;for(var v=maxVal;v>=0;v-=step)ticks.push(v)}
+for(var i=0;i<ticks.length;i++){var yd=document.createElement("div");yd.className="y-tick";yd.textContent=g.isRate?ticks[i]+"%":"$"+ticks[i]+"T";yAxis.appendChild(yd)}
+
+var tm=document.getElementById("total-marker");var tml=document.getElementById("tm-label");
+if(g.total&&!g.isRate){tm.style.display="flex";tml.textContent="TOTAL "+fmtT(g.total)}else{tm.style.display="none"}
+
+var barsInner=document.getElementById("bars-inner");barsInner.innerHTML="";
+var barH=280;
+
+for(var b=0;b<g.bars.length;b++){
+  var bar=g.bars[b];
+  var col=document.createElement("div");col.className="bar-col";
+  if(curDemo>=0&&demos[curDemo].barIdx!==b)col.className+=" dimmed";
+  col.setAttribute("data-b",b);
+  col.onclick=function(){
+    var bi=+this.getAttribute("data-b");var dd=getAllDemos(GRAPHS[curGraph]);
+    for(var x=0;x<dd.length;x++){if(dd[x].barIdx===bi){curDemo=x;openOverlay();render();return}}
+  };
+
+  if(g.isRate){
+    // RATE MODE: side-by-side sub-bars, NOT stacked
+    var group=document.createElement("div");
+    group.style.cssText="width:100%;display:flex;gap:6px;align-items:flex-end;height:"+barH+"px";
+    for(var s=0;s<bar.segments.length;s++){
+      var seg=bar.segments[s];
+      var segPx=Math.max((seg.rateVal/maxVal)*barH,4);
+      // Outer column for this sub-bar
+      var subCol=document.createElement("div");
+      subCol.style.cssText="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%";
+      // Rate value label above bar
+      var rl=document.createElement("div");
+      rl.style.cssText="font-size:10px;font-family:'Instrument Serif',serif;margin-bottom:4px;color:"+seg.color;
+      rl.textContent=fmtP(seg.rateVal);
+      subCol.appendChild(rl);
+      // The actual bar
+      var subBar=document.createElement("div");
+      subBar.style.cssText="width:100%;height:"+segPx+"px;background:"+seg.color+";border-radius:3px 3px 0 0";
+      if(curDemo>=0&&demos[curDemo].barIdx===b&&demos[curDemo].segIdx===s){
+        subBar.style.filter="brightness(1.3)";
+        subBar.style.boxShadow="0 0 16px "+seg.color+"80";
+      }
+      subCol.appendChild(subBar);
+      // Demographic label below bar
+      var dl=document.createElement("div");
+      dl.style.cssText="font-size:7px;color:"+seg.color+";text-align:center;margin-top:5px;line-height:1.2;opacity:0.85";
+      dl.textContent=seg.short;
+      subCol.appendChild(dl);
+      group.appendChild(subCol);
+    }
+    var label=document.createElement("div");label.className="bar-label";
+    label.innerHTML='<div class="bl-name" style="margin-top:4px">'+bar.label+'</div>';
+    col.appendChild(group);col.appendChild(label);
+  } else {
+    // DOLLAR MODE: stacked segments
+    var stack=document.createElement("div");stack.className="bar-stack";
+    for(var s=0;s<bar.segments.length;s++){
+      var seg=bar.segments[s];var segPx=(seg.amount/maxVal)*barH;
+      var segDiv=document.createElement("div");segDiv.className="bar-seg";
+      if(curDemo>=0&&demos[curDemo].barIdx===b&&demos[curDemo].segIdx===s){
+        segDiv.className+=" highlighted";segDiv.style.setProperty("--seg-glow",seg.color);
+      }
+      segDiv.style.height=Math.max(segPx,2)+"px";segDiv.style.background=seg.color;
+      if(s===bar.segments.length-1)segDiv.style.borderRadius="4px 4px 0 0";
+      if(s>0){var dv=document.createElement("div");dv.className="seg-divider";segDiv.appendChild(dv)}
+      stack.appendChild(segDiv);
+    }
+    var label=document.createElement("div");label.className="bar-label";
+    label.innerHTML='<div class="bl-amount" style="color:'+bar.color+'">'+fmtT(bar.amount)+'</div><div class="bl-name">'+bar.label+'</div><div class="bl-people">'+bar.pop+'% of pop.</div>';
+    col.appendChild(stack);col.appendChild(label);
+  }
+  barsInner.appendChild(col);
+}
+
+if(curDemo>=0)renderOverlay();
+}
+
+function openOverlay(){document.getElementById("overlay").className="open"}
+function closeOverlay(){document.getElementById("overlay").className="";curDemo=-1;render()}
+
+function renderOverlay(){
+var g=GRAPHS[curGraph];var demos=getAllDemos(g);var dm=demos[curDemo];var total=demos.length;
+var panel=document.getElementById("overlay-panel");
+
+var isBar=dm.segIdx===-1;
+var acc=isBar?dm.bar.color:dm.seg.color;
+
+var h='<div class="ov-nav">';
+h+='<button class="nav-btn" id="np">\u25C0</button>';
+h+='<div class="nav-center"><div class="nav-title" style="color:'+acc+'">'+(isBar?dm.bar.label:dm.seg.short)+'</div>';
+h+='<div class="nav-sub">'+(curDemo+1)+'/'+total+' \u00b7 '+(isBar?'group overview':'within '+dm.bar.label)+'</div></div>';
+h+='<button class="nav-btn" id="nn">\u25B6</button></div><div class="ov-body">';
+
+h+='<div class="ov-stats">';
+if(g.isRate){
+  if(!isBar)h+='<div class="ov-stat"><div class="os-val" style="color:'+acc+'">'+fmtP(dm.seg.rateVal)+'</div><div class="os-lab">effective rate</div></div>';
+}else{
+  var amt=isBar?dm.bar.amount:dm.seg.amount;var shr=isBar?dm.bar.pct:dm.seg.pct;
+  h+='<div class="ov-stat"><div class="os-val" style="color:'+acc+'">'+fmtT(amt)+'</div><div class="os-lab">total</div></div>';
+  h+='<div class="ov-stat"><div class="os-val" style="color:'+acc+'">'+fmtP(shr)+'</div><div class="os-lab">share</div></div>';
+}
+h+='<div class="ov-stat"><div class="os-val" style="color:'+acc+'">'+fmtP(isBar?dm.bar.pop:dm.seg.pop)+'</div><div class="os-lab">of population</div></div></div>';
+
+/* PRIMARY: this group's own context (bar-level or segment-level) */
+var ctx=isBar?dm.bar.context:dm.seg.ctx;
+h+='<div class="ov-section"><h4>'+ctx.title+'</h4>';
+h+='<div class="ov-threshold">'+ctx.threshold+'</div>';
+h+='<p>'+ctx.desc+'</p></div>';
+
+/* Quick fact line */
+h+='<div class="ov-section"><h4>At a glance</h4><p>'+(isBar?dm.bar.people+' \u00b7 '+fmtP(dm.bar.pop)+' of the population':dm.seg.note)+'</p></div>';
+
+h+='<div class="ov-section"><h4>Full breakdown: '+dm.bar.label+'</h4>';
+for(var s=0;s<dm.bar.segments.length;s++){
+  var sg=dm.bar.segments[s];var act=s===dm.segIdx;
+  h+='<div class="ov-seg-row'+(act?" active":"")+'">';
+  h+='<div class="ov-seg-dot" style="background:'+sg.color+(act?'':';opacity:0.35')+'"></div>';
+  h+='<div class="ov-seg-name" style="'+(act?'color:#C8D8C0;font-weight:500':'')+'">'+sg.label+'</div>';
+  if(g.isRate){h+='<div class="ov-seg-val">'+fmtP(sg.rateVal)+'</div>'}
+  else{h+='<div class="ov-seg-val">'+fmtT(sg.amount)+' ('+fmtP(sg.pct)+')</div>'}
+  h+='</div>';
+}
+h+='</div>';
+
+/* SECONDARY: broader bar-level framing (segment views only) */
+if(!isBar)h+='<div class="ov-section ov-parent"><h4>'+dm.bar.context.title+'</h4><p>'+dm.bar.context.threshold+' \u00b7 '+dm.bar.context.desc+'</p></div>';
+
+h+='<div class="ov-section"><h4>Data source'+(g.refs.length>1?'s':'')+'</h4><p style="font-size:9px">'+sourceLinksHTML(g.refs).replace(/^Sources?: /,"")+'</p></div>';
+h+='</div>';
+panel.innerHTML=h;
+
+document.getElementById("np").onclick=function(e){e.stopPropagation();curDemo=(curDemo-1+total)%total;render();renderOverlay()};
+document.getElementById("nn").onclick=function(e){e.stopPropagation();curDemo=(curDemo+1)%total;render();renderOverlay()};
+}
+
+document.getElementById("overlay-bg").onclick=closeOverlay;
+document.getElementById("sources-toggle").onclick=function(){
+  document.getElementById("sources").classList.toggle("open");
+};
+renderSourceList();
+render();
+})();
+</script>
+</body>
+</html>

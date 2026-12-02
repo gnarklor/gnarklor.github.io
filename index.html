@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects · gnarklor</title>
+<meta name="description" content="Research tools, data explainers and small apps.">
+<style>
+:root{--bg:#0b0d10;--card:#13171c;--line:#222a33;--text:#e6e9ec;--muted:#8b96a3;--accent:#7cc4a0;--wip:#d9b45a}
+@media (prefers-color-scheme:light){:root{--bg:#f6f7f8;--card:#fff;--line:#e2e5e9;--text:#16191d;--muted:#5d6874;--accent:#1f7a52;--wip:#8a6410}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:40px 20px 60px}
+main{max-width:760px;margin:0 auto}
+header{margin-bottom:32px}
+h1{font-size:28px;font-weight:600;letter-spacing:-.01em}
+header p{color:var(--muted);margin-top:6px}
+h2{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:32px 0 12px}
+.grid{display:grid;gap:12px}
+@media (min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;color:inherit;text-decoration:none;transition:border-color .15s}
+a.card:hover,a.card:focus-visible{border-color:var(--accent);outline:none}
+.card h3{font-size:17px;font-weight:600}
+.card p{color:var(--muted);font-size:14px;margin-top:6px}
+.tag{display:inline-block;font-size:12px;margin-top:10px;color:var(--accent)}
+.tag.wip{color:var(--wip)}
+footer{margin-top:48px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Projects</h1>
+  <p>Research tools, data explainers and small apps.</p>
+</header>
+
+<section>
+  <h2>Research</h2>
+  <div class="grid" id="research"></div>
+</section>
+<section>
+  <h2>Tools</h2>
+  <div class="grid" id="tools"></div>
+</section>
+
+<footer>More on <a href="https://github.com/gnarklor" style="color:inherit">GitHub</a>.</footer>
+</main>
+
+<script>
+// To add a project: add one entry here. Leave url empty for work in progress.
+var PROJECTS = [
+  {section:"research", title:"GloboBrain", url:"https://globobrain.netlify.app/",
+   blurb:"How world events (AI demand, tariffs, chip supply, energy, shipping) reach U.S. prices for computers and components. Every claim sourced, every link rated.",
+   tag:"Live preview"},
+  {section:"research", title:"The Shape of Wealth", url:"shape-of-wealth/",
+   blurb:"U.S. wealth and income distribution from Federal Reserve and Census data: net worth, assets, income, yearly gains and effective tax rates.",
+   tag:"Interactive explainer"},
+  {section:"research", title:"DisinfoVault", url:"",
+   blurb:"Research on disinformation and influence operations.",
+   tag:"In progress"},
+  {section:"tools", title:"Laura's Fork: Role Explorer", url:"https://gnarklor.github.io/lauras-fork/",
+   blurb:"Career options grouped into five sectors, with typical titles, example employers, fit, hurdles and live job-search links.",
+   tag:"Tool"},
+  {section:"tools", title:"NH Winter Emergency Plan", url:"https://gnarklor.github.io/nh-winter-plan/",
+   blurb:"A winter emergency checklist for rural New Hampshire households. Works offline; your entries stay on your device.",
+   tag:"Tool"},
+  {section:"tools", title:"AWD Hybrid SUV Explorer", url:"suv-explorer/",
+   blurb:"Used AWD hybrid and plug-in SUVs plotted by price and luxury, with reliability, roominess and rear-seat crash ratings.",
+   tag:"Tool"}
+];
+
+PROJECTS.forEach(function(p){
+  var el = document.createElement(p.url ? "a" : "div");
+  el.className = "card";
+  if (p.url) el.href = p.url;
+  var h = document.createElement("h3"); h.textContent = p.title;
+  var d = document.createElement("p"); d.textContent = p.blurb;
+  var t = document.createElement("span"); t.className = "tag" + (p.url ? "" : " wip"); t.textContent = p.tag;
+  el.appendChild(h); el.appendChild(d); el.appendChild(t);
+  document.getElementById(p.section).appendChild(el);
+});
+</script>
+</body>
+</html>
