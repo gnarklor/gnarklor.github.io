@@ -6,7 +6,7 @@ const RATES={hysa:4.0,bank:0.57,asof:'Nov 2026'}; // Bankrate: top no-minimum hi
 const DEF={
   v:1,
   cars:[],
-  plan:{extra:300,cash:1000,cushion:2000,apy:RATES.hysa,refi:7.5,dep:15,years:5,sell:0,repl:0,freed:150,gap:12,view:''},
+  plan:{extra:300,cash:1000,cushion:2000,apy:RATES.hysa,refi:7.5,dep:15,years:5,sellCar:'auto',repl:0,freed:150,gap:12,view:''},
   save:{start:2000,monthly:500,years:10,apy:RATES.hysa,open:false},
   next:{zip:'79423',cat:'',pt:'',maxp:'',maxmi:80000,packs:[],mine:[],miles:15000,gas:2.86,yr:{},ver:{}},
   chart:{items:[],y:'mpg',hide:[]},
@@ -70,6 +70,9 @@ const TIPS={
   gap:['GAP insurance','If the car is totaled or stolen while you\'re underwater, regular insurance pays only what it\'s worth. GAP covers the difference you\'d still owe. Dealers often charge much more for it than your car insurer would.'],
   negeq:['Rolling over negative equity','When you trade in a car you\'re underwater on, the dealer pays off the old loan and adds what\'s left over to your new loan. You end up paying interest on a car you don\'t own anymore.'],
   deal:['Check a deal','Enter the numbers from a buyer\'s order before you sign. The planner shows the payment, the total cost, and any old debt hiding inside the new loan.'],
+  iihs:['Rear-seat crash test','IIHS&rsquo;s updated moderate overlap front test, which checks how well the back seat protects a passenger, the seat your kids sit in. G = Good, A = Acceptable, M = Marginal, P = Poor. Blank means IIHS hasn&rsquo;t run it for that year.'],
+  cr:['Reliability','Consumer Reports&rsquo; reliability verdict from its owner surveys, 1 to 5: 5 = much more reliable than average, 3 = about average, 1 = much less reliable. Hybrids and plug-ins are scored separately from gas versions.'],
+  room:['Roominess','1 to 5 compared with the other cars in this list, mostly from back-seat legroom (room for car seats and growing kids), plus number of seats and cargo space. From Edmunds specs.'],
   estprice:['Estimated price','A rough guess for a used one of that year: a share of the base sticker price when new. Real prices depend on trim, miles and condition, so check listings and type in the price you find.'],
   mpg:['Miles per gallon','EPA combined rating for the most common version. Real-world mileage varies with speed, AC and driving style.'],
   phev:['Plug-in hybrid','Runs on battery power for a set number of miles after charging, then drives like a regular hybrid. It saves the most if you plug in every night and drive short days.'],
@@ -225,12 +228,12 @@ const SCEN=[
   {k:'sell',t:'Sell a car',c:'var(--s4)',tip:'sell'}
 ];
 // Month-by-month simulation of one plan. Every plan spends the same amount each month.
-function sim(L,P,mode){
+function sim(L,P,mode,sellIdx){
   const loans=L.map(x=>({name:x.c.name||'Car',bal:x.d.bal,apr:x.d.apr,apr0:x.d.apr,pay:x.d.pay,paidM:x.d.bal>0?null:0}));let vals=L.map(x=>x.d.val??0);
   let cash=+P.cash||0,budget=loans.reduce((a,l)=>a+l.pay,0)+(+P.extra||0);
   let intPaid=0,intEarned=0,debtFree=null,sale=null,spare0=0;const refis=[];
   if(mode==='refi')loans.forEach(l=>{if(l.bal>0&&+P.refi<l.apr){refis.push({name:l.name,from:l.apr,to:+P.refi,pay:l.pay});l.apr=+P.refi}});
-  if(mode==='sell'){const i=Math.min(+P.sell||0,loans.length-1),l=loans[i];sale={name:l.name,val:vals[i],bal:l.bal,net:vals[i]-l.bal,freed:+P.freed||0,repl:+P.repl||0,i};
+  if(mode==='sell'){const i=Math.min(sellIdx||0,loans.length-1),l=loans[i];sale={name:l.name,val:vals[i],bal:l.bal,net:vals[i]-l.bal,freed:+P.freed||0,repl:+P.repl||0,i};
     cash+=sale.net;l.bal=0;l.pay=0;l.sold=true;l.paidM=0;vals[i]=0;budget+=sale.freed;if(sale.repl>0){cash-=sale.repl;vals.push(sale.repl)}}
   const H=(+P.years||5)*12,dep=Math.pow(1-(+P.dep||0)/100,1/12),ar=Math.pow(1+(+P.apy||0)/100,1/12)-1,gr=(+P.gap||0)/1200;
   const net=()=>cash+vals.reduce((a,b)=>a+b,0)-loans.reduce((a,l)=>a+l.bal,0);
@@ -260,7 +263,10 @@ function sim(L,P,mode){
 const listJoin=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 function waysRun(){
   const L=carsDerived(),P=S.plan;
-  const R=SCEN.map(s=>({s,r:sim(L,P,s.k)}));const base=R[0].r;
+  // "Sell a car" tries each car (unless one is picked) and keeps the one that leaves the family best off.
+  const sellOne=()=>{const pick=P.sellCar==='auto'||P.sellCar==null||+P.sellCar>=L.length?null:+P.sellCar;
+    const tries=(pick==null?L.map((_,i)=>i):[pick]).map(i=>sim(L,P,'sell',i));return tries.reduce((a,b)=>b.atH.net>a.atH.net?b:a)};
+  const R=SCEN.map(s=>({s,r:s.k==='sell'?sellOne():sim(L,P,s.k)}));const base=R[0].r;
   R.forEach(x=>x.diff=x.r.atH.net-base.atH.net);
   const ranked=[...R].sort((a,b)=>b.r.atH.net-a.r.atH.net);ranked.forEach((x,i)=>x.rank=i+1);
   return {L,P,R,ranked,base};
@@ -280,7 +286,7 @@ function planText(x,ctx){
 function drawWays(){
   const el=$('#tab-ways'),L=carsDerived(),P=S.plan;
   if(!L.length){el.innerHTML=`<div class="card"><h2>First, add your cars</h2><p class="sub">The plans compare what happens to your loans, so they need at least one car with a loan.</p><button class="btn go" onclick="document.querySelector('[data-tab=cars]').click()">Go to Your cars now</button></div>`;return}
-  if(+P.sell>=L.length)P.sell=0;
+  if(P.sellCar!=='auto'&&+P.sellCar>=L.length)P.sellCar='auto';
   el.innerHTML=`${howto('Here are four ways to handle your car loans, <b>best first</b>. Every plan spends the same money each month; it just goes to different places. Tap a plan, or use the buttons, to see how it works step by step. Change your numbers in <b>Your money</b> at the bottom, and every plan updates.')}
    <div class="row" id="wbtns" style="margin-bottom:12px"></div>
    <div class="g4" id="wcards"></div>
@@ -318,7 +324,7 @@ function planDetail(x,ctx){
   const {r,s}=x,{P,base,L}=ctx,pt=planText(x,ctx),steps=[];
   const pays=r.loans.map((l,i)=>({l,i,b:base.loans[i]})).filter(o=>L[o.i].d.bal>0);
   const monthly=pays.filter(o=>!o.l.sold).map(o=>`${money(o.l.pay)} on ${esc(o.l.name)}`);
-  if(r.sale){const sl=r.sale;steps.push(`<b>Now:</b> sell ${esc(sl.name)} for about ${money(sl.val)}.${sl.bal>0?` ${money(sl.bal)} of that pays off its loan.`:''} ${sl.net>=0?`That leaves ${money(sl.net)}${r.spare0>0?`; together with your savings, ${money(r.spare0)} above your ${money(P.cushion)} cushion goes straight onto your highest-rate loan`:''}.`:`You'd need ${money(-sl.net)} more to clear its loan, from savings first.`}`)}
+  if(r.sale){const sl=r.sale;steps.push(`<b>Now:</b> sell ${esc(sl.name)} for about ${money(sl.val)}.${sl.bal>0?(sl.bal<=sl.val?` ${money(sl.bal)} of that pays off its loan.`:` Its loan is ${money(sl.bal)}, so the sale covers most of it.`):''} ${sl.net>=0?`That leaves ${money(sl.net)}${r.spare0>0?`; together with your savings, ${money(r.spare0)} above your ${money(P.cushion)} cushion goes straight onto your highest-rate loan`:''}.`:`You'd need ${money(-sl.net)} more to clear its loan, from savings first.`}`)}
   r.refis.forEach(f=>steps.push(`<b>Now:</b> refinance ${esc(f.name)} from ${pct(f.from)} to ${pct(f.to)} with a credit union or bank. Keep paying ${money(f.pay)} a month, so the lower rate pays it off sooner.`));
   if(s.k==='aval'&&r.spare0>0)steps.push(`<b>Now:</b> move ${money(r.spare0)} of savings (everything above your ${money(P.cushion)} cushion) onto your highest-rate loan.`);
   steps.push(`<b>Every month:</b> ${monthly.length?`pay ${listJoin(monthly)}`:'no car payments'}${s.k==='keep'?`, and put ${money(P.extra)} into savings`:`, plus ${money(+P.extra+(r.sale?r.sale.freed:0))} extra on the highest-rate loan`}${r.sale&&r.sale.freed?` (including the ${money(r.sale.freed)} a month you no longer spend on ${esc(r.sale.name)})`:''}. That's ${money(r.budget)} a month in all.`);
@@ -355,7 +361,7 @@ function drawMoney(ctx,x,all){
     <div>
      <div class="${x.s.k==='sell'?'hl':''}"><h3 class="ch" style="margin-top:0;padding-top:0;border-top:0">If you sell a car ${q('sell')}</h3>
      <div class="fields">
-      <label class="f wide"><span>Which car</span><select data-k="sell">${L.map((c,i)=>`<option value="${i}" ${+P.sell===i?'selected':''}>${esc(c.c.name||'Car '+(i+1))}${c.c.desc?' · '+esc(c.c.desc):''}</option>`).join('')}</select></label>
+      <label class="f wide"><span>Which car</span><select data-k="sellCar"><option value="auto" ${P.sellCar==='auto'?'selected':''}>Whichever is best${ctx.R.find(x=>x.s.k==='sell').r.sale?' (now: '+esc(ctx.R.find(x=>x.s.k==='sell').r.sale.name)+')':''}</option>${L.map((c,i)=>`<option value="${i}" ${P.sellCar!=='auto'&&+P.sellCar===i?'selected':''}>${esc(c.c.name||'Car '+(i+1))}${c.c.desc?' · '+esc(c.c.desc):''}</option>`).join('')}</select></label>
       ${fld('Replace it with a cash car','repl',P.repl,{tip:'repl',pre:'$',step:500,hint:'0 = one fewer car'})}
       ${fld('Monthly costs you\'d stop paying','freed',P.freed,{pre:'$',step:10,hint:'Its insurance, gas, upkeep'})}
      </div></div>
@@ -368,7 +374,7 @@ function drawMoney(ctx,x,all){
    </div>
    <p class="note">Car values drop ${P.dep}% a year. Taxes and fees are left out.</p>`;
   let t=null;
-  wire(el,P,(k)=>{if(k==='sell')P.sell=+P.sell;clearTimeout(t);t=setTimeout(()=>{const a=document.activeElement,ak=a&&a.dataset&&a.dataset.k,pos=a&&a.selectionStart;drawWaysOut();if(ak){const n=$(`#wmoney [data-k="${ak}"]`);if(n){n.focus();try{if(pos!=null)n.setSelectionRange(pos,pos)}catch(e){}}}},250)},fm);
+  wire(el,P,(k)=>{clearTimeout(t);t=setTimeout(()=>{const a=document.activeElement,ak=a&&a.dataset&&a.dataset.k,pos=a&&a.selectionStart;drawWaysOut();if(ak){const n=$(`#wmoney [data-k="${ak}"]`);if(n){n.focus();try{if(pos!=null)n.setSelectionRange(pos,pos)}catch(e){}}}},250)},fm);
 }
 
 // ---------- shared line chart ----------
@@ -452,7 +458,7 @@ function ccURL(m,yr,v){const N=S.next;const q=[`makes[]=${slug(m.make)}`];
   q.push('sort=list_price','page_size=50');return 'https://www.cars.com/shopping/results/?'+q.join('&')}
 const feURL=(m,yr)=>`https://www.fueleconomy.gov/feg/PowerSearch.do?action=noform&path=1&year1=${yr||2023}&year2=${yr||2026}&make=${encodeURIComponent(m.make)}&baseModel=${encodeURIComponent(m.fe||m.model)}&srchtyp=ymm&pageno=1&sortBy=Comb&tabView=0&rowLimit=50`;
 const chartId=(m,v,yr)=>mkey(m)+'|'+v.pt+'|'+yr;
-const iihsURL=()=>'https://www.iihs.org/ratings'; // IIHS has no stable per-model search URL; this page lets you pick make, model and year
+const iihsURL=(m,yr)=>m&&m.iihsPath?`https://www.iihs.org/ratings/vehicle/${m.iihsPath}/${yr||2025}`:'https://www.iihs.org/ratings'; // IIHS has no stable per-model search URL; this page lets you pick make, model and year
 function fuelYr(v){const N=S.next,miles=+N.miles||15000,gas=+N.gas||2.86;if(v.pt==='Plug-in'){const e=Math.min(miles*0.5,(v.er||30)*0.9*300);return (miles-e)/v.mpg*gas+e*(v.kwh||35)/100*0.16}return miles/v.mpg*gas}
 async function drawNext(){
   const el=$('#tab-next');el.innerHTML='<p class="note">Loading cars…</p>';
@@ -489,8 +495,9 @@ function drawVList(){
      <p>${esc(m.why||'')}</p>
      <div class="vpick"><label class="f"><span>Year</span><select data-yr="${esc(k)}">${YEARS.map(y=>`<option ${y===yr?'selected':''}>${y}</option>`).join('')}</select></label>
       ${vs.length>1?`<label class="f"><span>Version</span><select data-ver="${esc(k)}">${vs.map(x=>`<option ${x===v?'selected':''}>${x.pt}</option>`).join('')}</select></label>`:''}</div>
+     ${(()=>{const ii=m.iihs&&m.iihs[yr],cr=v.cr&&v.cr[yr];return `<p class="facts"><span>Rear-seat crash test ${q('iihs')}: <b>${ii?{G:'Good',A:'Acceptable',M:'Marginal',P:'Poor'}[ii]:ii===''?'not tested':'—'}</b></span><span>Reliability ${q('cr')}: <b>${cr?cr+' of 5':'no score yet'}</b></span>${m.room?`<span>Roominess ${q('room')}: <b>${m.room} of 5</b></span>`:''}</p>`})()}
      <p><b>${yr} ${v.pt.toLowerCase()}:</b> ${est?`about ${money(est)} used ${q('estprice')}, `:''}about ${money(fuelYr(v))} a year in gas ${q('mpg')}</p>
-     <div class="links"><a class="btn go" href="${ccURL(m,yr,v)}" target="_blank" rel="noopener">Find ${yr}s near you ↗</a><button class="btn ${on?'':'go'}" data-chart="${esc(chartId(m,v,yr))}">${on?'On the chart ✓':'+ Add to chart'}</button><a class="btn" href="${iihsURL(m)}" target="_blank" rel="noopener">Crash tests ↗</a><a class="btn" href="${feURL(m,yr)}" target="_blank" rel="noopener">MPG ↗</a>${m.mine?`<button class="btn danger" data-rm="${esc(m.id)}">Remove</button>`:''}</div></div>`}).join(''):'<p class="note">No vehicles match. Clear a filter or add a pack.</p>';
+     <div class="links"><a class="btn go" href="${ccURL(m,yr,v)}" target="_blank" rel="noopener">Find ${yr}s near you ↗</a><button class="btn ${on?'':'go'}" data-chart="${esc(chartId(m,v,yr))}">${on?'On the chart ✓':'+ Add to chart'}</button><a class="btn" href="${iihsURL(m,yr)}" target="_blank" rel="noopener">Crash tests ↗</a><a class="btn" href="${feURL(m,yr)}" target="_blank" rel="noopener">MPG ↗</a>${m.mine?`<button class="btn danger" data-rm="${esc(m.id)}">Remove</button>`:''}</div></div>`}).join(''):'<p class="note">No vehicles match. Clear a filter or add a pack.</p>';
   $('#vlist').querySelectorAll('[data-yr]').forEach(x=>x.onchange=()=>{N.yr[x.dataset.yr]=+x.value;save();drawVList()});
   $('#vlist').querySelectorAll('[data-ver]').forEach(x=>x.onchange=()=>{N.ver[x.dataset.ver]=x.value;save();drawVList()});
   $('#vlist').querySelectorAll('[data-chart]').forEach(b=>b.onclick=()=>{const id=b.dataset.chart,I=S.chart.items,i=I.findIndex(x=>x.id===id);
