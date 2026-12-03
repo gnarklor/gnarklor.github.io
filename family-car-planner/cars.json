@@ -1,55 +1,79 @@
 {
   "asof": "2026-12-03",
-  "note": "Starter picks: popular family vehicles with strong safety and reliability reputations. MPG is the EPA combined rating for the most common recent version (front-wheel drive where offered). cc = Cars.com model slug; fe = fueleconomy.gov base model.",
+  "note": "msrp = rough base sticker price (new, entry trim) used only for ballpark used-price estimates. Starter picks: popular family vehicles with strong safety and reliability reputations. MPG is the EPA combined rating for the most common recent version (front-wheel drive where offered). cc = Cars.com model slug; fe = fueleconomy.gov base model.",
   "categories": [
-    {"id": "compact", "name": "Compact SUVs"},
-    {"id": "threerow", "name": "3-row SUVs"},
-    {"id": "minivan", "name": "Minivans"},
-    {"id": "commuter", "name": "Commuter cars"}
+    {
+      "id": "compact",
+      "name": "Compact SUVs"
+    },
+    {
+      "id": "threerow",
+      "name": "3-row SUVs"
+    },
+    {
+      "id": "minivan",
+      "name": "Minivans"
+    },
+    {
+      "id": "commuter",
+      "name": "Commuter cars"
+    }
   ],
   "packs": [
-    {"id": "trucks", "name": "Truck pack", "file": "packs/trucks.json", "blurb": "10 full-size and midsize pickups, for work and towing."},
-    {"id": "ev", "name": "Electric cars", "file": null, "blurb": "Not built yet. You can add models to the list yourself in the meantime."},
-    {"id": "vans", "name": "Work vans", "file": null, "blurb": "Not built yet."}
+    {
+      "id": "trucks",
+      "name": "Truck pack",
+      "file": "packs/trucks.json",
+      "blurb": "10 full-size and midsize pickups, for work and towing."
+    },
+    {
+      "id": "ev",
+      "name": "Electric cars",
+      "file": null,
+      "blurb": "Not built yet. You can add models to the list yourself in the meantime."
+    },
+    {
+      "id": "vans",
+      "name": "Work vans",
+      "file": null,
+      "blurb": "Not built yet."
+    }
   ],
   "models": [
-    {"cat":"compact","make":"Toyota","model":"RAV4","seats":5,"why":"The best-selling SUV in the U.S. for good reason: roomy back seat, strong reliability record, and an excellent hybrid.","v":[{"pt":"Gas","mpg":30,"cc":"rav4"},{"pt":"Hybrid","mpg":39,"cc":"rav4_hybrid"},{"pt":"Plug-in","mpg":38,"er":42,"kwh":36,"cc":"rav4_prime"}]},
-    {"cat":"compact","make":"Honda","model":"CR-V","seats":5,"why":"Huge rear legroom and cargo space for the class, easy car-seat installs, and a smooth hybrid on 2023 and newer.","v":[{"pt":"Gas","mpg":30,"cc":"cr_v"},{"pt":"Hybrid","mpg":40,"cc":"cr_v_hybrid"}]},
-    {"cat":"compact","make":"Mazda","model":"CX-5","seats":5,"why":"Feels more expensive than it is, with a good safety record. The back seat and cargo area are a little tighter than a CR-V's.","v":[{"pt":"Gas","mpg":28,"cc":"cx_5"}]},
-    {"cat":"compact","make":"Hyundai","model":"Tucson","seats":5,"why":"Roomy, loaded with features for the money, and has a long powertrain warranty for the first owner.","v":[{"pt":"Gas","mpg":28,"cc":"tucson"},{"pt":"Hybrid","mpg":38,"cc":"tucson_hybrid"},{"pt":"Plug-in","mpg":35,"er":33,"kwh":42,"cc":"tucson_plug_in_hybrid"}]},
-    {"cat":"compact","make":"Kia","model":"Sportage","seats":5,"why":"One of the roomiest compact SUVs, with very good car-seat fit. The hybrid gets excellent mileage.","v":[{"pt":"Gas","mpg":28,"cc":"sportage"},{"pt":"Hybrid","mpg":43,"cc":"sportage_hybrid"},{"pt":"Plug-in","mpg":35,"er":34,"kwh":40,"cc":"sportage_plug_in_hybrid"}]},
-    {"cat":"compact","make":"Subaru","model":"Forester","seats":5,"why":"All-wheel drive standard, great outward visibility, and a tall, boxy cabin that makes loading kids easy.","v":[{"pt":"Gas","mpg":29,"cc":"forester"}]},
-    {"cat":"compact","make":"Toyota","model":"Corolla Cross","seats":5,"why":"A smaller, cheaper Toyota SUV with Corolla reliability. The hybrid is very efficient for long commutes.","v":[{"pt":"Gas","mpg":32,"cc":"corolla_cross"},{"pt":"Hybrid","mpg":42,"cc":"corolla_cross_hybrid"}]},
-    {"cat":"compact","make":"Honda","model":"HR-V","seats":5,"why":"Small and affordable, with a back seat that fits car seats well for its size.","v":[{"pt":"Gas","mpg":28,"cc":"hr_v"}]},
-    {"cat":"compact","make":"Nissan","model":"Rogue","seats":5,"why":"Comfortable and good on gas for a non-hybrid, with rear doors that open almost 90 degrees for car seats.","v":[{"pt":"Gas","mpg":33,"cc":"rogue"}]},
-    {"cat":"compact","make":"Chevrolet","model":"Equinox","seats":5,"why":"Often cheaper used than its rivals, with a comfortable ride. Check the model year's reliability before buying.","v":[{"pt":"Gas","mpg":27,"cc":"equinox"}]},
-
-    {"cat":"threerow","make":"Kia","model":"Telluride","seats":8,"why":"A family favorite: roomy third row, high-end feel, and strong safety scores. Popular, so used prices stay high.","v":[{"pt":"Gas","mpg":22,"cc":"telluride"}]},
-    {"cat":"threerow","make":"Hyundai","model":"Palisade","seats":8,"why":"The Telluride's twin under the skin, often a little cheaper used, with a quiet, upscale cabin.","v":[{"pt":"Gas","mpg":22,"cc":"palisade"}]},
-    {"cat":"threerow","make":"Toyota","model":"Highlander","seats":8,"why":"Toyota reliability and the best mileage in the group as a hybrid. The third row is small; fine for kids.","v":[{"pt":"Gas","mpg":25,"cc":"highlander"},{"pt":"Hybrid","mpg":36,"cc":"highlander_hybrid"}]},
-    {"cat":"threerow","make":"Toyota","model":"Grand Highlander","seats":8,"why":"A Highlander with an adult-size third row and real cargo space behind it. Newer (2024+), so pricier.","v":[{"pt":"Gas","mpg":24,"cc":"grand_highlander"},{"pt":"Hybrid","mpg":34,"cc":"grand_highlander_hybrid"}]},
-    {"cat":"threerow","make":"Honda","model":"Pilot","seats":8,"why":"Practical and roomy, with lots of storage. The 2023 redesign added a removable middle seat.","v":[{"pt":"Gas","mpg":22,"cc":"pilot"}]},
-    {"cat":"threerow","make":"Mazda","model":"CX-90","seats":7,"why":"Upscale and quick, with a plug-in version. Third row is tighter than the Telluride's.","v":[{"pt":"Gas","mpg":25,"cc":"cx_90"},{"pt":"Plug-in","mpg":25,"er":26,"kwh":60,"cc":"cx_90_phev"}]},
-    {"cat":"threerow","make":"Subaru","model":"Ascent","seats":8,"why":"All-wheel drive standard with a family-friendly cabin and lots of cupholders. Thirstier than most here.","v":[{"pt":"Gas","mpg":22,"cc":"ascent"}]},
-    {"cat":"threerow","make":"Kia","model":"Sorento","seats":7,"why":"A smaller 3-row SUV that's easier to park, with a very efficient hybrid. Third row is for occasional use.","v":[{"pt":"Gas","mpg":26,"cc":"sorento"},{"pt":"Hybrid","mpg":37,"cc":"sorento_hybrid"},{"pt":"Plug-in","mpg":34,"er":32,"kwh":43,"cc":"sorento_plug_in_hybrid"}]},
-    {"cat":"threerow","make":"Hyundai","model":"Santa Fe","seats":7,"why":"Boxy 2024 redesign with a usable third row and a hybrid. Older years (before 2024) are two-row only.","v":[{"pt":"Gas","mpg":24,"cc":"santa_fe"},{"pt":"Hybrid","mpg":34,"cc":"santa_fe_hybrid"}]},
-    {"cat":"threerow","make":"Chevrolet","model":"Traverse","seats":8,"why":"One of the biggest in the group, with a roomy third row, and often a good used value.","v":[{"pt":"Gas","mpg":22,"cc":"traverse"}]},
-
-    {"cat":"minivan","make":"Toyota","model":"Sienna","seats":8,"why":"Every 2021 and newer Sienna is a hybrid: about 36 mpg in a van that seats eight. Toyota reliability.","v":[{"pt":"Hybrid","mpg":36,"cc":"sienna"}]},
-    {"cat":"minivan","make":"Honda","model":"Odyssey","seats":8,"why":"Drives the most like a car, with flexible 'Magic Slide' second-row seats that make car seats easy.","v":[{"pt":"Gas","mpg":22,"cc":"odyssey"}]},
-    {"cat":"minivan","make":"Kia","model":"Carnival","seats":8,"why":"SUV-like styling, lots of space and features. A hybrid version arrived for 2025.","v":[{"pt":"Gas","mpg":22,"cc":"carnival"},{"pt":"Hybrid","mpg":33,"cc":"carnival_hybrid"}]},
-    {"cat":"minivan","make":"Chrysler","model":"Pacifica","seats":8,"why":"Stow 'n Go seats fold into the floor. The plug-in version can do most school runs on electricity.","v":[{"pt":"Gas","mpg":22,"cc":"pacifica"},{"pt":"Plug-in","mpg":30,"er":32,"kwh":41,"cc":"pacifica_hybrid"}]},
-    {"cat":"minivan","make":"Chrysler","model":"Voyager","seats":7,"why":"A lower-priced Pacifica with fewer features. A budget way into a minivan.","v":[{"pt":"Gas","mpg":22,"cc":"voyager"}]},
-
-    {"cat":"commuter","make":"Toyota","model":"Corolla","seats":5,"why":"Famously reliable and cheap to own. The hybrid gets about 50 mpg, which adds up fast on a long commute.","v":[{"pt":"Gas","mpg":35,"cc":"corolla"},{"pt":"Hybrid","mpg":50,"cc":"corolla_hybrid"}]},
-    {"cat":"commuter","make":"Honda","model":"Civic","seats":5,"why":"Reliable, fun to drive, and roomy for a small car. A hybrid joined for 2025.","v":[{"pt":"Gas","mpg":35,"cc":"civic"},{"pt":"Hybrid","mpg":49,"cc":"civic_hybrid"}]},
-    {"cat":"commuter","make":"Toyota","model":"Prius","seats":5,"why":"The mileage champ: about 57 mpg on 2023 and newer. Older ones are cheap and run forever.","v":[{"pt":"Hybrid","mpg":57,"cc":"prius"}]},
-    {"cat":"commuter","make":"Toyota","model":"Camry","seats":5,"why":"Bigger and more comfortable for long drives. Hybrid-only from 2025, with mid-40s mpg or better.","v":[{"pt":"Gas","mpg":32,"cc":"camry"},{"pt":"Hybrid","mpg":47,"cc":"camry_hybrid"}]},
-    {"cat":"commuter","make":"Honda","model":"Accord","seats":5,"why":"Big back seat for car seats, comfortable on the highway, and an efficient hybrid.","v":[{"pt":"Gas","mpg":32,"cc":"accord"},{"pt":"Hybrid","mpg":44,"cc":"accord_hybrid"}]},
-    {"cat":"commuter","make":"Hyundai","model":"Elantra","seats":5,"why":"Lots of car for the money, with a long powertrain warranty for the first owner and a 50-mpg hybrid.","v":[{"pt":"Gas","mpg":36,"cc":"elantra"},{"pt":"Hybrid","mpg":50,"cc":"elantra_hybrid"}]},
-    {"cat":"commuter","make":"Kia","model":"Niro","seats":5,"why":"A hatchback/crossover with hybrid mileage and a practical, kid-friendly back seat.","v":[{"pt":"Hybrid","mpg":53,"cc":"niro"}]},
-    {"cat":"commuter","make":"Mazda","model":"Mazda3","seats":5,"why":"Upscale feel and a good safety record. Back seat is tighter than a Civic's.","fe":"3","v":[{"pt":"Gas","mpg":31,"cc":"mazda3_sedan"}]},
-    {"cat":"commuter","make":"Nissan","model":"Sentra","seats":5,"why":"Comfortable and cheap to run, and often discounted. Redesigned for 2026.","v":[{"pt":"Gas","mpg":34,"cc":"sentra"}]},
-    {"cat":"commuter","make":"Kia","model":"K5","seats":5,"why":"A roomy midsize sedan that often sells below its rivals used.","v":[{"pt":"Gas","mpg":31,"cc":"k5"}]}
+    {"cat":"compact","make":"Toyota","model":"RAV4","seats":5,"why":"The best-selling SUV in the U.S. for good reason: roomy back seat, strong reliability record, and an excellent hybrid.","v":[{"pt":"Gas","mpg":30,"cc":"rav4","msrp":30000},{"pt":"Hybrid","mpg":39,"cc":"rav4_hybrid","msrp":33500},{"pt":"Plug-in","mpg":38,"er":42,"kwh":36,"cc":"rav4_prime","msrp":44000}]},
+    {"cat":"compact","make":"Honda","model":"CR-V","seats":5,"why":"Huge rear legroom and cargo space for the class, easy car-seat installs, and a smooth hybrid on 2023 and newer.","v":[{"pt":"Gas","mpg":30,"cc":"cr_v","msrp":31000},{"pt":"Hybrid","mpg":40,"cc":"cr_v_hybrid","msrp":35000}]},
+    {"cat":"compact","make":"Mazda","model":"CX-5","seats":5,"why":"Feels more expensive than it is, with a good safety record. The back seat and cargo area are a little tighter than a CR-V's.","v":[{"pt":"Gas","mpg":28,"cc":"cx_5","msrp":30000}]},
+    {"cat":"compact","make":"Hyundai","model":"Tucson","seats":5,"why":"Roomy, loaded with features for the money, and has a long powertrain warranty for the first owner.","v":[{"pt":"Gas","mpg":28,"cc":"tucson","msrp":29500},{"pt":"Hybrid","mpg":38,"cc":"tucson_hybrid","msrp":33500},{"pt":"Plug-in","mpg":35,"er":33,"kwh":42,"cc":"tucson_plug_in_hybrid","msrp":39500}]},
+    {"cat":"compact","make":"Kia","model":"Sportage","seats":5,"why":"One of the roomiest compact SUVs, with very good car-seat fit. The hybrid gets excellent mileage.","v":[{"pt":"Gas","mpg":28,"cc":"sportage","msrp":29000},{"pt":"Hybrid","mpg":43,"cc":"sportage_hybrid","msrp":30500},{"pt":"Plug-in","mpg":35,"er":34,"kwh":40,"cc":"sportage_plug_in_hybrid","msrp":40000}]},
+    {"cat":"compact","make":"Subaru","model":"Forester","seats":5,"why":"All-wheel drive standard, great outward visibility, and a tall, boxy cabin that makes loading kids easy.","v":[{"pt":"Gas","mpg":29,"cc":"forester","msrp":31000}]},
+    {"cat":"compact","make":"Toyota","model":"Corolla Cross","seats":5,"why":"A smaller, cheaper Toyota SUV with Corolla reliability. The hybrid is very efficient for long commutes.","v":[{"pt":"Gas","mpg":32,"cc":"corolla_cross","msrp":25000},{"pt":"Hybrid","mpg":42,"cc":"corolla_cross_hybrid","msrp":29500}]},
+    {"cat":"compact","make":"Honda","model":"HR-V","seats":5,"why":"Small and affordable, with a back seat that fits car seats well for its size.","v":[{"pt":"Gas","mpg":28,"cc":"hr_v","msrp":26000}]},
+    {"cat":"compact","make":"Nissan","model":"Rogue","seats":5,"why":"Comfortable and good on gas for a non-hybrid, with rear doors that open almost 90 degrees for car seats.","v":[{"pt":"Gas","mpg":33,"cc":"rogue","msrp":30000}]},
+    {"cat":"compact","make":"Chevrolet","model":"Equinox","seats":5,"why":"Often cheaper used than its rivals, with a comfortable ride. Check the model year's reliability before buying.","v":[{"pt":"Gas","mpg":27,"cc":"equinox","msrp":30000}]},
+    {"cat":"threerow","make":"Kia","model":"Telluride","seats":8,"why":"A family favorite: roomy third row, high-end feel, and strong safety scores. Popular, so used prices stay high.","v":[{"pt":"Gas","mpg":22,"cc":"telluride","msrp":38000}]},
+    {"cat":"threerow","make":"Hyundai","model":"Palisade","seats":8,"why":"The Telluride's twin under the skin, often a little cheaper used, with a quiet, upscale cabin.","v":[{"pt":"Gas","mpg":22,"cc":"palisade","msrp":39000}]},
+    {"cat":"threerow","make":"Toyota","model":"Highlander","seats":8,"why":"Toyota reliability and the best mileage in the group as a hybrid. The third row is small; fine for kids.","v":[{"pt":"Gas","mpg":25,"cc":"highlander","msrp":41000},{"pt":"Hybrid","mpg":36,"cc":"highlander_hybrid","msrp":46000}]},
+    {"cat":"threerow","make":"Toyota","model":"Grand Highlander","seats":8,"why":"A Highlander with an adult-size third row and real cargo space behind it. Newer (2024+), so pricier.","v":[{"pt":"Gas","mpg":24,"cc":"grand_highlander","msrp":42000},{"pt":"Hybrid","mpg":34,"cc":"grand_highlander_hybrid","msrp":47000}]},
+    {"cat":"threerow","make":"Honda","model":"Pilot","seats":8,"why":"Practical and roomy, with lots of storage. The 2023 redesign added a removable middle seat.","v":[{"pt":"Gas","mpg":22,"cc":"pilot","msrp":41000}]},
+    {"cat":"threerow","make":"Mazda","model":"CX-90","seats":7,"why":"Upscale and quick, with a plug-in version. Third row is tighter than the Telluride's.","v":[{"pt":"Gas","mpg":25,"cc":"cx_90","msrp":39000},{"pt":"Plug-in","mpg":25,"er":26,"kwh":60,"cc":"cx_90_phev","msrp":50000}]},
+    {"cat":"threerow","make":"Subaru","model":"Ascent","seats":8,"why":"All-wheel drive standard with a family-friendly cabin and lots of cupholders. Thirstier than most here.","v":[{"pt":"Gas","mpg":22,"cc":"ascent","msrp":36000}]},
+    {"cat":"threerow","make":"Kia","model":"Sorento","seats":7,"why":"A smaller 3-row SUV that's easier to park, with a very efficient hybrid. Third row is for occasional use.","v":[{"pt":"Gas","mpg":26,"cc":"sorento","msrp":33000},{"pt":"Hybrid","mpg":37,"cc":"sorento_hybrid","msrp":38000},{"pt":"Plug-in","mpg":34,"er":32,"kwh":43,"cc":"sorento_plug_in_hybrid","msrp":50000}]},
+    {"cat":"threerow","make":"Hyundai","model":"Santa Fe","seats":7,"why":"Boxy 2024 redesign with a usable third row and a hybrid. Older years (before 2024) are two-row only.","v":[{"pt":"Gas","mpg":24,"cc":"santa_fe","msrp":35000},{"pt":"Hybrid","mpg":34,"cc":"santa_fe_hybrid","msrp":38000}]},
+    {"cat":"threerow","make":"Chevrolet","model":"Traverse","seats":8,"why":"One of the biggest in the group, with a roomy third row, and often a good used value.","v":[{"pt":"Gas","mpg":22,"cc":"traverse","msrp":40000}]},
+    {"cat":"minivan","make":"Toyota","model":"Sienna","seats":8,"why":"Every 2021 and newer Sienna is a hybrid: about 36 mpg in a van that seats eight. Toyota reliability.","v":[{"pt":"Hybrid","mpg":36,"cc":"sienna","msrp":41000}]},
+    {"cat":"minivan","make":"Honda","model":"Odyssey","seats":8,"why":"Drives the most like a car, with flexible 'Magic Slide' second-row seats that make car seats easy.","v":[{"pt":"Gas","mpg":22,"cc":"odyssey","msrp":40000}],"wiki":"Honda Odyssey (North America)"},
+    {"cat":"minivan","make":"Kia","model":"Carnival","seats":8,"why":"SUV-like styling, lots of space and features. A hybrid version arrived for 2025.","v":[{"pt":"Gas","mpg":22,"cc":"carnival","msrp":37000},{"pt":"Hybrid","mpg":33,"cc":"carnival_hybrid","msrp":42000}]},
+    {"cat":"minivan","make":"Chrysler","model":"Pacifica","seats":8,"why":"Stow 'n Go seats fold into the floor. The plug-in version can do most school runs on electricity.","v":[{"pt":"Gas","mpg":22,"cc":"pacifica","msrp":42000},{"pt":"Plug-in","mpg":30,"er":32,"kwh":41,"cc":"pacifica_hybrid","msrp":52000}],"wiki":"Chrysler Pacifica (minivan)"},
+    {"cat":"minivan","make":"Chrysler","model":"Voyager","seats":7,"why":"A lower-priced Pacifica with fewer features. A budget way into a minivan.","v":[{"pt":"Gas","mpg":22,"cc":"voyager","msrp":41000}],"wiki":"Chrysler Voyager"},
+    {"cat":"commuter","make":"Toyota","model":"Corolla","seats":5,"why":"Famously reliable and cheap to own. The hybrid gets about 50 mpg, which adds up fast on a long commute.","v":[{"pt":"Gas","mpg":35,"cc":"corolla","msrp":23000},{"pt":"Hybrid","mpg":50,"cc":"corolla_hybrid","msrp":25000}]},
+    {"cat":"commuter","make":"Honda","model":"Civic","seats":5,"why":"Reliable, fun to drive, and roomy for a small car. A hybrid joined for 2025.","v":[{"pt":"Gas","mpg":35,"cc":"civic","msrp":25000},{"pt":"Hybrid","mpg":49,"cc":"civic_hybrid","msrp":30000}]},
+    {"cat":"commuter","make":"Toyota","model":"Prius","seats":5,"why":"The mileage champ: about 57 mpg on 2023 and newer. Older ones are cheap and run forever.","v":[{"pt":"Hybrid","mpg":57,"cc":"prius","msrp":29000}],"wiki":"Toyota Prius"},
+    {"cat":"commuter","make":"Toyota","model":"Camry","seats":5,"why":"Bigger and more comfortable for long drives. Hybrid-only from 2025, with mid-40s mpg or better.","v":[{"pt":"Gas","mpg":32,"cc":"camry","msrp":29000},{"pt":"Hybrid","mpg":47,"cc":"camry_hybrid","msrp":30000}],"wiki":"Toyota Camry"},
+    {"cat":"commuter","make":"Honda","model":"Accord","seats":5,"why":"Big back seat for car seats, comfortable on the highway, and an efficient hybrid.","v":[{"pt":"Gas","mpg":32,"cc":"accord","msrp":29000},{"pt":"Hybrid","mpg":44,"cc":"accord_hybrid","msrp":34000}]},
+    {"cat":"commuter","make":"Hyundai","model":"Elantra","seats":5,"why":"Lots of car for the money, with a long powertrain warranty for the first owner and a 50-mpg hybrid.","v":[{"pt":"Gas","mpg":36,"cc":"elantra","msrp":23000},{"pt":"Hybrid","mpg":50,"cc":"elantra_hybrid","msrp":27000}]},
+    {"cat":"commuter","make":"Kia","model":"Niro","seats":5,"why":"A hatchback/crossover with hybrid mileage and a practical, kid-friendly back seat.","v":[{"pt":"Hybrid","mpg":53,"cc":"niro","msrp":28000}]},
+    {"cat":"commuter","make":"Mazda","model":"Mazda3","seats":5,"why":"Upscale feel and a good safety record. Back seat is tighter than a Civic's.","fe":"3","v":[{"pt":"Gas","mpg":31,"cc":"mazda3_sedan","msrp":25000}],"wiki":"Mazda3"},
+    {"cat":"commuter","make":"Nissan","model":"Sentra","seats":5,"why":"Comfortable and cheap to run, and often discounted. Redesigned for 2026.","v":[{"pt":"Gas","mpg":34,"cc":"sentra","msrp":22000}]},
+    {"cat":"commuter","make":"Kia","model":"K5","seats":5,"why":"A roomy midsize sedan that often sells below its rivals used.","v":[{"pt":"Gas","mpg":31,"cc":"k5","msrp":28000}],"wiki":"Kia K5"}
   ]
 }
