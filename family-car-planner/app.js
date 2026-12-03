@@ -14,23 +14,19 @@ const DEF={
 // Example household shown on a first visit, so the page isn't empty. Values are estimates (Dec 2026).
 const EXAMPLE={cars:[
   {id:'e1',name:'Sentra',desc:'2026 Nissan Sentra SV · about 5k miles',pay:561,term:72,first:'2026-04',apr:'',fin:28000,bal:'',val:18500},
-  {id:'e2',name:'F-150',desc:'2019 Ford F-150 Platinum · about 20k miles',paid:true,pay:'',term:'',first:'',apr:'',fin:'',bal:'',val:35000},
-  {id:'e3',name:'Traverse',desc:'2025 Chevy Traverse RS · loan numbers are guesses',pay:1170,term:72,first:'2025-07',apr:11.9,fin:60000,bal:'',val:44000}]};
+  {id:'e2',name:'F-150',desc:'2019 Ford F-150 Platinum · about 60k miles',paid:true,pay:'',term:'',first:'',apr:'',fin:'',bal:'',val:29000},
+  {id:'e3',name:'Traverse',desc:'2026 Chevy Traverse RS · about 5k miles · loan numbers are guesses',pay:1170,term:72,first:'2026-07',apr:11.9,fin:60000,bal:'',val:47000}]};
+// Saved data from the retired starter link (Sentra plus an empty "Car 2") is swapped for the full example.
+const OLD_LINK=c=>c.length===2&&c[0].id==='s1'&&c[1].id==='c2'&&!c[1].pay&&!c[1].val&&!c[1].desc;
 
 const clone=o=>JSON.parse(JSON.stringify(o));
 function merge(a,b){for(const k in b){if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k]&&typeof a[k]==='object')merge(a[k],b[k]);else a[k]=b[k]}return a}
 let S=clone(DEF);
 try{const raw=localStorage.getItem(KEY);if(raw)S=merge(clone(DEF),JSON.parse(raw))}catch(e){}
-if(!S.cars.length&&S.isExample!==false){S.cars=clone(EXAMPLE.cars);S.isExample=true} // not saved until the visitor changes something
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-
-// A private link can carry starting numbers in the #load= fragment (never sent to the server).
-(function(){const m=location.hash.match(/^#load=([A-Za-z0-9_-]+)/);if(!m)return;
-  try{const json=decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/'))));const d=JSON.parse(json);
-    const has=S.cars.length>0;
-    if(!has||confirm('This link has starting numbers in it. Load them? They will replace the cars saved in this browser.')){S=merge(clone(S),d);save()}
-  }catch(e){console.error(e)}
-  history.replaceState(null,'',location.pathname+location.search)})();
+if(OLD_LINK(S.cars)){S.cars=[];delete S.isExample;save()}
+if(!S.cars.length&&S.isExample!==false){S.cars=clone(EXAMPLE.cars);S.isExample=true} // not saved until the visitor changes something
+if(location.hash.startsWith('#load='))history.replaceState(null,'',location.pathname+location.search); // old starter links now just open the page
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
