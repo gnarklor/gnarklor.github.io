@@ -9,7 +9,7 @@
   ],
   "packs": [
     {"id": "trucks", "name": "Truck pack", "file": "packs/trucks.json", "blurb": "10 full-size and midsize pickups, for work and towing."},
-    {"id": "ev", "name": "Electric cars", "file": null, "blurb": "Not built yet. Add your own below in the meantime."},
+    {"id": "ev", "name": "Electric cars", "file": null, "blurb": "Not built yet. You can add models to the list yourself in the meantime."},
     {"id": "vans", "name": "Work vans", "file": null, "blurb": "Not built yet."}
   ],
   "models": [
