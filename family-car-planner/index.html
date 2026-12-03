@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Car &amp; Money Planner</title>
+<meta name="description" content="See what your car loans really cost, compare ways to get out from under them, watch savings grow, and shop for the next family car.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Car loans · savings · next car</div>
+  <h1>Family Car &amp; Money Planner</h1>
+  <p class="sub">Start with the cars you have and what you owe on them. The planner shows what those loans really cost, compares ways out, and shows how fast saved money grows. Tap any <span class="q" aria-hidden="true">?</span> for a quick explanation, or open the <a href="learn.html">money basics guide</a>. Your numbers are saved only in this browser.</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="cars"><span class="n">1</span>Your cars now</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="ways"><span class="n">2</span>Ways out</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="save"><span class="n">3</span>Grow your savings</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="next"><span class="n">4</span>Next car</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="fuel"><span class="n">5</span>Gas, hybrid or plug-in?</button>
+  </div>
+
+  <section id="tab-cars"></section>
+  <section id="tab-ways" class="hidden"></section>
+  <section id="tab-save" class="hidden"></section>
+  <section id="tab-next" class="hidden"></section>
+  <section id="tab-fuel" class="hidden"><p class="sub" style="margin-bottom:12px">Pick any two vehicles, say how you drive, and see whether the one that uses less gas earns back its higher price. Defaults use Lubbock, TX prices; change them for where you live.</p><div id="fuelcalc"></div></section>
+
+  <footer class="foot">
+    <div class="row">
+      <button class="btn" id="b-export">Save a backup file</button>
+      <label class="btn" for="b-import">Load a backup file</label><input type="file" id="b-import" accept=".json,application/json" class="hidden">
+      <button class="btn danger" id="b-clear">Clear my numbers</button>
+    </div>
+    <p>Everything you type stays in this browser on this device. Nothing is sent anywhere. Use the backup file to move your numbers to another phone or computer.</p>
+    <p>This is a learning tool, not financial advice. Rates and values are estimates; check payoff amounts with your lender before acting. Gas prices: AAA Lubbock metro average, Dec 3, 2026. Savings rates: Bankrate, Nov 2026. Electricity: EIA Texas residential average, about 16¢/kWh (Aug 2026).</p>
+  </footer>
+</div>
+<script src="app.js"></script>
+<script src="fuel.js"></script>
+</body>
+</html>

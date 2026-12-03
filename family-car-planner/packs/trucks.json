@@ -1,0 +1,18 @@
+{
+  "name": "Truck pack",
+  "asof": "2026-12-03",
+  "note": "MPG is the EPA combined rating for a common two-wheel-drive version. Four-wheel drive and V8s use more.",
+  "categories": [{"id": "trucks", "name": "Pickup trucks"}],
+  "models": [
+    {"cat":"trucks","make":"Ford","model":"F-150","seats":6,"why":"America's best-seller, with the widest choice of cabs, beds and engines, plus a hybrid that can power tools on a job site.","v":[{"pt":"Gas","mpg":21,"cc":"f_150"},{"pt":"Hybrid","mpg":23,"cc":"f_150"}]},
+    {"cat":"trucks","make":"Toyota","model":"Tundra","seats":6,"why":"Toyota durability. The 2022 redesign added a strong hybrid option.","v":[{"pt":"Gas","mpg":20,"cc":"tundra"},{"pt":"Hybrid","mpg":22,"cc":"tundra"}]},
+    {"cat":"trucks","make":"Chevrolet","model":"Silverado 1500","seats":6,"why":"Huge used selection, roomy crew cab, and plenty of engine choices.","v":[{"pt":"Gas","mpg":18,"cc":"silverado_1500"}]},
+    {"cat":"trucks","make":"Ram","model":"1500","seats":6,"why":"The smoothest ride of the big trucks thanks to its coil-spring rear suspension, and a nice interior.","v":[{"pt":"Gas","mpg":19,"cc":"1500"}]},
+    {"cat":"trucks","make":"GMC","model":"Sierra 1500","seats":6,"why":"The Silverado's more upscale twin.","v":[{"pt":"Gas","mpg":18,"cc":"sierra_1500"}]},
+    {"cat":"trucks","make":"Toyota","model":"Tacoma","seats":5,"why":"Midsize, legendary resale value. Redesigned for 2024.","v":[{"pt":"Gas","mpg":23,"cc":"tacoma"}]},
+    {"cat":"trucks","make":"Ford","model":"Maverick","seats":5,"why":"Small, affordable pickup. The hybrid gets about 37 mpg, which is unheard of for a truck, and the bed handles a lot of jobs.","v":[{"pt":"Gas","mpg":26,"cc":"maverick"},{"pt":"Hybrid","mpg":37,"cc":"maverick"}]},
+    {"cat":"trucks","make":"Honda","model":"Ridgeline","seats":5,"why":"Rides like an SUV, with a lockable trunk under the bed. Best for light hauling, not heavy towing.","v":[{"pt":"Gas","mpg":21,"cc":"ridgeline"}]},
+    {"cat":"trucks","make":"Nissan","model":"Frontier","seats":5,"why":"Simple, tough midsize truck, often a good value.","v":[{"pt":"Gas","mpg":20,"cc":"frontier"}]},
+    {"cat":"trucks","make":"Chevrolet","model":"Colorado","seats":5,"why":"Midsize truck redesigned for 2023 with a strong turbo engine.","v":[{"pt":"Gas","mpg":22,"cc":"colorado"}]}
+  ]
+}
