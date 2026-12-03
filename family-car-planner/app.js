@@ -14,8 +14,8 @@ const DEF={
 // Example household shown on a first visit, so the page isn't empty. Values are estimates (Dec 2026).
 const EXAMPLE={cars:[
   {id:'e1',name:'Sentra',desc:'2026 Nissan Sentra SV · about 5k miles',pay:561,term:72,first:'2026-04',apr:'',fin:28000,bal:'',val:18500},
-  {id:'e2',name:'F-150',desc:'2019 Ford F-150 Platinum · about 60k miles',paid:true,pay:'',term:'',first:'',apr:'',fin:'',bal:'',val:29000},
-  {id:'e3',name:'Traverse',desc:'2026 Chevy Traverse RS · about 5k miles · loan numbers are guesses',pay:1170,term:72,first:'2026-07',apr:11.9,fin:60000,bal:'',val:47000}]};
+  {id:'e3',name:'Traverse',desc:'2026 Chevy Traverse RS · about 5k miles · loan numbers are guesses',pay:1170,term:72,first:'2026-07',apr:11.9,fin:60000,bal:'',val:47000},
+  {id:'e2',name:'F-150',desc:'2019 Ford F-150 Platinum · about 60k miles',paid:true,pay:'',term:'',first:'',apr:'',fin:'',bal:'',val:29000}]};
 // Saved data from the retired starter link (Sentra plus an empty "Car 2") is swapped for the full example.
 const OLD_LINK=c=>c.length===2&&c[0].id==='s1'&&c[1].id==='c2'&&!c[1].pay&&!c[1].val&&!c[1].desc;
 
