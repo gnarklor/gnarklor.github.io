@@ -21,6 +21,7 @@ h1{font-size:var(--text-xl);font-weight:800;letter-spacing:-.02em;line-height:1.
 h2{font-size:var(--text-lg);font-weight:800;letter-spacing:-.01em;margin:4px 0 8px}
 h3{font-size:var(--text-base);font-weight:800}
 .sub{color:var(--ink-2);max-width:75ch;margin-bottom:14px}
+ul.intro{padding-left:20px;display:grid;gap:3px}
 .note{font-size:var(--text-xs);color:var(--ink-3);margin-top:6px}
 .hidden{display:none!important}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
